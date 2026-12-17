@@ -1,552 +1,1035 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nelo - Resume</title>
-    <style>
-        :root {
-            --bg-color: #0f172a;         /* Deep slate background */
-            --container-bg: #1e293b;     /* Slightly lighter for the resume card */
-            --primary-accent: #38bdf8;   /* Electric blue accent */
-            --text-main: #e2e8f0;        /* Off-white text for readability */
-            --text-muted: #94a3b8;       /* Gray for secondary text */
-            --border-color: #334155;     /* Subtle borders */
+    <title>Nelo Pilapil | System Architect &amp; Senior Oracle Developer — Resume</title>
+
+    <!-- Google Fonts: Chakra Petch (sharp HUD/comic display), Inter (crisp body), JetBrains Mono (HUD tags/dates) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Chakra Petch"', 'sans-serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
         }
-        
-        * {
+    </script>
+
+    <style>
+        /* =========================================================
+           THEME VARIABLES (DARK NEO-COMIC DEFAULT & INK-SAVER LIGHT)
+        ========================================================= */
+        :root {
+            --bg-canvas: #080a0f;
+            --bg-panel: #111622;
+            --bg-panel-alt: #151b2a;
+            --bg-inset: #0a0e17;
+            --text-main: #f1f5f9;
+            --text-body: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-ink: #05070a;
+            --border-edge: #243047;
+            --gold: #fbbf24;
+            --gold-deep: #f59e0b;
+            --cyan: #38bdf8;
+            --cyan-deep: #0284c7;
+            --red: #ef4444;
+            --green: #22c55e;
+            --grid-line: rgba(56, 189, 248, 0.055);
+            --dot-color: rgba(251, 191, 36, 0.09);
+            --shadow-color: #000000;
+            --nav-bg: rgba(8, 10, 15, 0.94);
+        }
+
+        body.light-mode {
+            --bg-canvas: #f8fafc;
+            --bg-panel: #ffffff;
+            --bg-panel-alt: #f1f5f9;
+            --bg-inset: #e2e8f0;
+            --text-main: #0f172a;
+            --text-body: #1e293b;
+            --text-muted: #475569;
+            --border-ink: #0f172a;
+            --border-edge: #0f172a;
+            --gold: #d97706;
+            --gold-deep: #b45309;
+            --cyan: #0284c7;
+            --cyan-deep: #0369a1;
+            --red: #dc2626;
+            --green: #16a34a;
+            --grid-line: rgba(2, 132, 199, 0.06);
+            --dot-color: rgba(15, 23, 42, 0.045);
+            --shadow-color: #0f172a;
+            --nav-bg: rgba(255, 255, 255, 0.96);
+        }
+
+        /* Proper universal reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
         }
 
         body {
-            background-color: var(--bg-color);
+            background-color: var(--bg-canvas);
             color: var(--text-main);
+            font-family: 'Inter', sans-serif;
             line-height: 1.6;
-            padding: 2rem;
+            padding-top: 72px;
+            background-image:
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+                radial-gradient(var(--dot-color) 1px, transparent 1px);
+            background-size: 40px 40px, 40px 40px, 20px 20px;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: var(--container-bg);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            overflow: hidden;
+        /* =========================================================
+           NEO-COMIC PANELS, BORDERS, SHADOWS & STAMPS
+        ========================================================= */
+        .comic-panel {
+            background-color: var(--bg-panel);
+            border: 3px solid var(--border-ink);
+            outline: 1px solid var(--border-edge);
+            outline-offset: -4px;
+            box-shadow: 6px 6px 0px var(--shadow-color);
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
         }
 
-        header {
-            background-color: #0b1120;
-            padding: 3rem 2rem;
-            text-align: center;
-            border-bottom: 1px solid var(--border-color);
+        .comic-panel:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px var(--gold);
         }
 
-        header h1 {
-            font-size: 2.5rem;
-            letter-spacing: 1px;
-            margin-bottom: 0.5rem;
-            color: #ffffff;
+        .comic-panel-cyan:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px var(--cyan);
         }
 
-        header h2 {
-            font-size: 1.25rem;
-            color: var(--primary-accent);
-            font-weight: 400;
-            margin-bottom: 1.5rem;
+        .comic-panel-static {
+            background-color: var(--bg-panel);
+            border: 3px solid var(--border-ink);
+            box-shadow: 6px 6px 0px var(--shadow-color);
         }
 
-        .contact-info {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            font-size: 0.95rem;
-            flex-wrap: wrap;
-            color: var(--text-muted);
-        }
-
-        .contact-info span {
-            display: flex;
+        .comic-btn {
+            border: 2.5px solid var(--border-ink);
+            box-shadow: 3px 3px 0px var(--shadow-color);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease, color 0.15s ease;
+            cursor: pointer;
+            display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
+            justify-content: center;
+            gap: 0.45rem;
         }
 
-        .content {
-            padding: 2.5rem 3rem;
+        .comic-btn:hover {
+            transform: translate(-1.5px, -1.5px);
+            box-shadow: 5px 5px 0px var(--shadow-color);
         }
 
-        .section-title {
-            color: var(--primary-accent);
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 0.5rem;
-            margin-bottom: 1.5rem;
-            font-size: 1.5rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+        .comic-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px var(--shadow-color);
         }
 
-        .summary {
-            margin-bottom: 2.5rem;
-            font-size: 1.05rem;
-            color: var(--text-main);
+        .skew-stamp {
+            display: inline-block;
+            transform: skewX(-8deg);
+            border: 2px solid var(--border-ink);
+            box-shadow: 3px 3px 0px var(--shadow-color);
         }
 
-        .experience-item {
-            margin-bottom: 2.5rem;
+        .skew-stamp > span {
+            display: inline-block;
+            transform: skewX(8deg);
         }
 
-        .job-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 0.5rem;
+        .hud-divider {
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold) 0%, var(--cyan) 55%, transparent 100%);
         }
 
-        .job-title {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: #ffffff;
+        /* Rarity Badges */
+        .badge-legendary {
+            background-color: rgba(245, 158, 11, 0.16);
+            color: var(--gold);
+            border: 1.5px solid var(--gold);
+        }
+        body.light-mode .badge-legendary {
+            background-color: #fef3c7;
+            color: #92400e;
+            border-color: #d97706;
         }
 
-        .company-name {
-            font-size: 1.1rem;
-            color: var(--primary-accent);
-            font-weight: 500;
+        .badge-rare {
+            background-color: rgba(56, 189, 248, 0.14);
+            color: var(--cyan);
+            border: 1.5px solid var(--cyan);
+        }
+        body.light-mode .badge-rare {
+            background-color: #e0f2fe;
+            color: #075985;
+            border-color: #0284c7;
         }
 
-        .job-date {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-            font-style: italic;
+        .badge-active {
+            background-color: rgba(34, 197, 94, 0.16);
+            color: #4ade80;
+            border: 1.5px solid #22c55e;
+        }
+        body.light-mode .badge-active {
+            background-color: #dcfce7;
+            color: #166534;
+            border-color: #16a34a;
         }
 
-        .job-details {
-            list-style-position: inside;
-            margin-top: 0.75rem;
-            color: var(--text-main);
-        }
-
-        .job-details li {
-            margin-bottom: 0.5rem;
-            padding-left: 1rem;
-            text-indent: -1rem;
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 1rem;
-        }
-
-        .skill-tag {
-            background-color: #0f172a;
-            color: var(--primary-accent);
-            padding: 0.5rem 1rem;
-            border-radius: 9999px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            text-align: center;
-            border: 1px solid var(--border-color);
-            transition: all 0.3s ease;
-        }
-
-        .skill-tag:hover {
-            border-color: var(--primary-accent);
-            box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
-        }
-
-        @media (max-width: 600px) {
-            .job-header {
-                flex-direction: column;
-            }
-            .content {
-                padding: 1.5rem;
-            }
-            .contact-info {
-                gap: 1rem;
-                flex-direction: column;
-            }
-        }
-
-
-        /* CSS Fix para siguradong bilog at tama ang laki ng photo */
-        .profile-container {
-            width: 120px;
-            height: 120px;
+        /* Avatar frame */
+        .avatar-frame {
+            width: 140px;
+            height: 140px;
+            border: 4px solid var(--gold);
+            box-shadow: 0 0 0 3px var(--border-ink), 6px 6px 0px var(--shadow-color);
+            background-color: #0a0e17;
             position: relative;
-            margin: 0 auto 1.5rem auto;
-        }
-        .profile-pic {
-            width: 120px !important;
-            height: 120px !important;
-            border-radius: 50% !important; /* Siguradong bilog */
-            object-fit: cover;
-            border: 4px solid #38bdf8; /* Sky-500 color */
-            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.5);
-        }
-        .status-dot {
-            position: absolute;
-            bottom: 5px;
-            right: 10px;
-            width: 18px;
-            height: 18px;
-            background-color: #22c55e; /* Green-500 */
-            border: 3px solid #0f172a; /* Same as background */
-            border-radius: 50%;
         }
 
-        .hover-link:hover {
-        color: #38bdf8 !important;
-        transition: 0.3s;
+        /* Subtle Rev animation for Yamaha Easter Egg */
+        @keyframes bikeRev {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-2px) rotate(-3deg); }
+            50% { transform: translateX(6px) rotate(-4deg); }
+            75% { transform: translateX(14px) rotate(0deg); }
+        }
+        .bike-revving {
+            animation: bikeRev 0.55s ease-in-out;
         }
 
-/* CSS RESET & CORE THEME */
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-        body { background-color: #0f172a; color: #94a3b8; line-height: 1.6; padding: 2rem 1rem; }
-        .container { max-width: 900px; margin: 0 auto; }
-        
-        /* HEADER STYLES */
-        header { text-align: center; margin-bottom: 4rem; }
-        .profile-container { width: 120px; height: 120px; position: relative; margin: 0 auto 1.5rem auto; }
-        .profile-pic { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid #38bdf8; box-shadow: 0 10px 15px rgba(0,0,0,0.5); }
-        .status-dot { position: absolute; bottom: 8px; right: 8px; width: 18px; height: 18px; background: #22c55e; border: 3px solid #0f172a; border-radius: 50%; }
-        h1 { color: #ffffff; font-size: 2.5rem; margin-bottom: 0.5rem; letter-spacing: -1px; }
-        .title { color: #38bdf8; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: 1.5rem; }
-        .contact-info { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; font-size: 0.9rem; }
-        .contact-info span { display: flex; align-items: center; gap: 8px; }
-        .contact-info i { color: #38bdf8; }
+        /* Sticky Top Navbar */
+        .top-bar {
+            background-color: var(--nav-bg);
+            border-bottom: 3px solid var(--border-ink);
+        }
 
-        /* SECTION STYLES */
-        section { margin-bottom: 4rem; }
-        .section-label { color: #38bdf8; font-family: monospace; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 3px; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px; }
-        .card { background: rgba(30, 41, 59, 0.4); border: 1px solid #334155; border-radius: 1rem; padding: 2rem; position: relative; }
+        /* =========================================================
+           PRINT STYLESHEET (RAZOR-SHARP PDF EXPORT)
+        ========================================================= */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 12mm;
+            }
 
-        /* ABOUT ME */
-        .quote-icon { position: absolute; top: 1rem; left: 1rem; font-size: 2rem; color: #1e293b; z-index: 0; }
-        .about-text { position: relative; z-index: 1; font-size: 1.1rem; color: #e2e8f0; }
-        .highlight { color: #38bdf8; font-weight: bold; }
+            .no-print {
+                display: none !important;
+            }
 
-        /* ARCHITECTURE VISUAL */
-        .arch-viz { background: #0b1120; aspect-ratio: 16/9; border-radius: 0.75rem; border: 1px solid #334155; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; position: relative; overflow: hidden; }
-        .grid-bg { position: absolute; inset: 0; opacity: 0.05; background-image: radial-gradient(#38bdf8 1px, transparent 1px); background-size: 20px 20px; }
-        .flow-container { display: flex; align-items: center; justify-content: space-around; width: 100%; z-index: 1; }
-        .node { text-align: center; }
-        .node-box { background: #1e293b; padding: 15px; border-radius: 10px; border: 1px solid #475569; margin-bottom: 8px; }
-        .node-box.active { border-color: #38bdf8; box-shadow: 0 0 15px rgba(56, 189, 248, 0.3); }
-        .node-label { font-size: 0.7rem; text-transform: uppercase; color: #64748b; }
-        .arrow { color: #334155; font-size: 1.2rem; animation: pulse 2s infinite; }
+            body {
+                background: #ffffff !important;
+                background-image: none !important;
+                color: #0f172a !important;
+                padding-top: 0 !important;
+                font-size: 9.5pt !important;
+                line-height: 1.45 !important;
+            }
 
-        /* SKILLS GRID */
-        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
-        .skill-group { background: rgba(30, 41, 59, 0.5); padding: 1.5rem; border-radius: 0.75rem; border: 1px solid #334155; }
-        .skill-group h4 { color: #ffffff; font-size: 0.9rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
-        .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-        .tag { background: #0f172a; border: 1px solid #334155; color: #94a3b8; padding: 4px 10px; border-radius: 4px; font-size: 0.7rem; text-transform: uppercase; font-weight: 600; }
-        .tag.expert { border-color: #38bdf8; color: #38bdf8; }
+            /* Force crisp light-ink palette on paper */
+            :root, body {
+                --bg-canvas: #ffffff;
+                --bg-panel: #ffffff;
+                --bg-panel-alt: #f8fafc;
+                --bg-inset: #f1f5f9;
+                --text-main: #0f172a;
+                --text-body: #1e293b;
+                --text-muted: #475569;
+                --border-ink: #0f172a;
+                --border-edge: #0f172a;
+                --gold: #b45309;
+                --cyan: #0369a1;
+                --red: #b91c1c;
+                --shadow-color: #0f172a;
+            }
 
-        /* EDUCATION */
-        .edu-flex { display: flex; align-items: flex-start; gap: 20px; }
-        .edu-icon { background: #0f172a; padding: 15px; border-radius: 10px; border: 1px solid #334155; color: #38bdf8; }
-        .edu-info h4 { color: #ffffff; font-size: 1.2rem; margin-bottom: 5px; }
-        .edu-school { color: #38bdf8; font-weight: 500; margin-bottom: 8px; }
-        .grad-date { background: rgba(56, 189, 248, 0.1); color: #38bdf8; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: bold; border: 1px solid rgba(56, 189, 248, 0.2); }
+            .resume-wrapper {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
 
-        @keyframes pulse { 0% { opacity: 0.3; } 50% { opacity: 1; } 100% { opacity: 0.3; } }
-        @media (max-width: 600px) { .flow-container { flex-direction: column; gap: 20px; } .arrow { transform: rotate(90deg); } }
+            .comic-panel,
+            .comic-panel-static {
+                box-shadow: 2px 2px 0px #0f172a !important;
+                border: 1.5px solid #0f172a !important;
+                outline: none !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                padding: 12px 14px !important;
+                margin-bottom: 10px !important;
+            }
 
+            .comic-panel:hover,
+            .comic-panel-cyan:hover {
+                transform: none !important;
+                box-shadow: 2px 2px 0px #0f172a !important;
+            }
+
+            section {
+                margin-bottom: 14px !important;
+            }
+
+            .avatar-frame {
+                width: 96px !important;
+                height: 96px !important;
+                border-width: 2.5px !important;
+                box-shadow: 2px 2px 0px #0f172a !important;
+            }
+
+            .quest-timeline-spine {
+                background-color: #0f172a !important;
+            }
+        }
     </style>
 </head>
-<body>
+<body class="antialiased">
 
-    <div class="container">
+    <!-- =========================================================
+         STICKY TOP ACTION BAR (.no-print)
+    ========================================================= -->
+    <nav class="no-print top-bar fixed top-0 left-0 w-full z-50 backdrop-blur-md">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between gap-3">
+            <!-- Left Brand Link -->
+            <a href="index.html" class="flex items-center gap-2.5 group focus:outline-none">
+                <span class="w-9 h-9 flex items-center justify-center bg-[#111622] border-2 border-[#fbbf24] text-[#fbbf24] font-display font-bold text-sm shadow-[2px_2px_0_#000] group-hover:-translate-y-0.5 transition-transform">
+                    NP
+                </span>
+                <span class="font-mono font-bold text-xs tracking-wider hidden sm:inline" style="color: var(--text-main);">
+                    | SYSTEM ARCHITECT
+                </span>
+            </a>
 
-   <div class="max-w-5xl mx-auto px-6 py-12">
-        <header class="text-center mb-10">
-            <div class="profile-container">
-                <img src="ID_PICTURE_NELO.jpg" alt="Nelo Pilapil" class="profile-pic">
-                
+            <!-- Subtle Quick Jump Pills (Desktop Only) -->
+            <div class="hidden lg:flex items-center gap-4 font-mono text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">
+                <a href="#summary" class="hover:text-[#fbbf24] transition-colors">Summary</a>
+                <a href="#skills" class="hover:text-[#38bdf8] transition-colors">Skills</a>
+                <a href="#experience" class="hover:text-[#fbbf24] transition-colors">Quest Log</a>
+                <a href="#projects" class="hover:text-[#38bdf8] transition-colors">Projects</a>
+                <a href="#education" class="hover:text-[#fbbf24] transition-colors">Education</a>
             </div>
-            
-            <h1 class="text-4xl font-bold text-white mb-2">Nelo Pilapil</h1>
-            <h2 class="text-sky-400 text-lg font-medium tracking-wide uppercase">
-                System Architect | Senior Oracle Developer
-            </h2>
-            
-            <div class="contact-info">
-                <span>
-                    <i class="fas fa-envelope"></i> 
-                    nelopilapil120192@gmail.com
-                </span>
 
-                <span>
-                    <i class="fas fa-map-marker-alt"></i> 
-                    Philippines (Remote)
-                </span>
-
-                <a href="https://linkedin.com/in/nelo-pilapil-154a1a197/" 
-                target="_blank" 
-                style="color: inherit; text-decoration: none;" 
-                class="hover-link">
-                    <i class="fab fa-linkedin"></i> 
-                    nelo-pilapil
+            <!-- Right Utility Buttons -->
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="comic-btn px-3 py-1.5 font-mono text-[11px] font-bold uppercase" style="background: var(--bg-panel-alt); color: var(--text-main);">
+                    <i class="fas fa-arrow-left text-[10px]"></i>
+                    <span class="hidden sm:inline">Portfolio</span>
                 </a>
+
+                <button id="theme-toggle" type="button" class="comic-btn px-3 py-1.5 font-mono text-[11px] font-bold uppercase" style="background: var(--bg-panel-alt); color: var(--cyan);" aria-label="Toggle Ink-Saver Light Mode">
+                    <i id="theme-icon" class="fas fa-sun"></i>
+                    <span id="theme-label" class="hidden md:inline">Ink-Saver</span>
+                </button>
+
+                <button type="button" onclick="window.print()" class="comic-btn px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase bg-[#fbbf24] text-[#080a0f]">
+                    <i class="fas fa-print"></i>
+                    <span>Print / PDF</span>
+                </button>
             </div>
-        </header>
-        
         </div>
-    
+    </nav>
 
+    <!-- =========================================================
+         MAIN RESUME CONTAINER
+    ========================================================= -->
+    <main class="resume-wrapper max-w-5xl mx-auto px-4 sm:px-6 py-8 md:py-10 space-y-10">
 
-        <div class="content">
-            <section>
-                <h3 class="section-title">Professional Summary</h3>
-                <p class="summary">
-                    Senior Oracle Developer and System Architect with 11+ years of experience specializing in legacy system modernization
-                    and complex data migration. Expert in mapping, extracting, and transitioning legacy architectures (Oracle 6i Forms & Reports)
-                    into secure, web-based environments using Oracle APEX and ORDS. Strong technical background in backend database programming,
-                    advanced PL/SQL, strict data reconciliation, REST API integration, and deploying isolated environments utilizing Docker.</p>
-            </section>
-
-
-    <section>
-                <div class="section-label"><i class="fas fa-tools"></i> Technical Arsenal</div>
-                <div class="skills-grid">
-                    <div class="skill-group">
-                        <h4><i class="fas fa-database" style="color:#38bdf8"></i> Databases</h4>
-                        <div class="tags">
-                            <span class="tag expert">Oracle 10g/12c/19c/23ai</span>
-                            <span class="tag">MySQL</span>
-                            <span class="tag">MSSQL</span>
-                            <span class="tag">AWS RDS</span>
-                        </div>
-                    </div>
-                    <div class="skill-group">
-                        <h4><i class="fas fa-code" style="color:#38bdf8"></i> Development</h4>
-                        <div class="tags">
-                            <span class="tag expert">Oracle APEX</span>
-                            <span class="tag">PL/SQL Expert</span>
-                            <span class="tag">Java / AngularJS</span>
-                            <span class="tag">VB.NET / C#</span>
-                        </div>
-                    </div>
-                    <div class="skill-group">
-                        <h4><i class="fas fa-server" style="color:#38bdf8"></i> Infrastructure</h4>
-                        <div class="tags">
-                            <span class="tag expert">Docker</span>
-                            <span class="tag expert">OCI Cloud</span>
-                            <span class="tag">ORDS</span>
-                            <span class="tag">Git / CI/CD</span>
-                        </div>
-                    </div>
+        <!-- =====================================================
+             HERO: CHARACTER DOSSIER CARD
+        ====================================================== -->
+        <header class="comic-panel-static p-6 sm:p-8 relative overflow-hidden">
+            <!-- Top Corner Issue Ribbon -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-3 border-b-2" style="border-color: var(--border-edge);">
+                <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest" style="color: var(--text-muted);">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#22c55e] animate-pulse shadow-[0_0_8px_#22c55e]"></span>
+                    <span>SYSTEM STATUS: ONLINE // CHARACTER DOSSIER — REV 2026</span>
                 </div>
-    </section>
-    
-<section style="margin-top: 5rem;"> <div class="section-label">
-        <i class="fas fa-certificate"></i> Training & Certifications
-    </div>
+                <span class="skew-stamp bg-[#ef4444] text-white px-2.5 py-0.5 font-display font-bold text-[11px] tracking-wider">
+                    <span>CASE // ISSUE #01</span>
+                </span>
+            </div>
 
-    <div class="skills-grid" style="gap: 2rem;"> <div class="skill-group" style="padding: 2rem; border-color: rgba(56, 189, 248, 0.2);">
-            <h4 style="margin-bottom: 1.5rem; color: #ffffff;">
-                <i class="fas fa-network-wired" style="color:#38bdf8"></i> Networking & Infrastructure
-            </h4>
-            <ul style="list-style: none; padding: 0;">
-                <li style="margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px; font-size: 0.85rem;">
-                    <i class="fas fa-check-circle" style="color:#38bdf8; margin-top: 3px;"></i> 
-                    <span>Cisco CCNA 1-4 (Fundamentals to Accessing the WAN)</span>
-                </li>
-                <li style="margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px; font-size: 0.85rem;">
-                    <i class="fas fa-check-circle" style="color:#38bdf8; margin-top: 3px;"></i> 
-                    <span>Unix Essentials featuring Solaris 10 Operating System</span>
-                </li>
-            </ul>
-        </div>
-
-        <div class="skill-group" style="padding: 2rem; border-color: rgba(56, 189, 248, 0.2);">
-            <h4 style="margin-bottom: 1.5rem; color: #ffffff;">
-                <i class="fas fa-laptop-code" style="color:#38bdf8"></i> Dev & Database Training
-            </h4>
-            <ul style="list-style: none; padding: 0;">
-                <li style="margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px; font-size: 0.85rem;">
-                    <i class="fas fa-check-circle" style="color:#38bdf8; margin-top: 3px;"></i> 
-                    <span>Oracle Database 10g: Introduction to SQL</span>
-                </li>
-                <li style="margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px; font-size: 0.85rem;">
-                    <i class="fas fa-check-circle" style="color:#38bdf8; margin-top: 3px;"></i> 
-                    <span>Java Programming & AngularJS Jumpstart</span>
-                </li>
-                <li style="margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px; font-size: 0.85rem;">
-                    <i class="fas fa-check-circle" style="color:#38bdf8; margin-top: 3px;"></i> 
-                    <span>C# Programming Hands-On</span>
-                </li>
-            </ul>
-        </div>
-
-    </div>
-</section>
-            
-
-            <section>
-                <h3 class="section-title">Professional Experience</h3>
-                
-                <div class="experience-item">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Senior Oracle Developer (Independent Contractor)</div>
-                            <div class="company-name">Ateneo de Manila University (ADMU)</div>
-                        </div>
-                        <div class="job-date">Oct 2025 - Present</div>
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-8">
+                <!-- Avatar Frame -->
+                <!-- TIP: Swap "ID_PICTURE_NELO.jpg" below with your custom comic avatar filename anytime! -->
+                <div class="avatar-frame rounded-2xl shrink-0">
+                    <img
+                        src="ID_PICTURE_NELO.jpg"
+                        alt="Nelo Pilapil"
+                        class="w-full h-full object-cover rounded-xl"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+                    <!-- Seamless Inline Cel-Shaded Comic SVG Avatar Fallback -->
+                    <div class="hidden w-full h-full rounded-xl items-center justify-center overflow-hidden bg-[#0b1120]">
+                        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comic avatar of Nelo Pilapil">
+                            <!-- HUD Rings Backdrop -->
+                            <circle cx="100" cy="100" r="82" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="14 8" opacity="0.45"/>
+                            <circle cx="100" cy="100" r="68" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="40 16" opacity="0.55"/>
+                            <!-- Shoulders / Dark Zippered Jacket with Gold Trim -->
+                            <path d="M22 200 L38 144 C48 124 68 116 100 116 C132 116 152 124 162 144 L178 200 Z" fill="#141926" stroke="#000" stroke-width="4"/>
+                            <path d="M40 144 C56 128 74 122 86 120" stroke="#fbbf24" stroke-width="3" fill="none"/>
+                            <path d="M160 144 C144 128 126 122 114 120" stroke="#fbbf24" stroke-width="3" fill="none"/>
+                            <line x1="100" y1="128" x2="100" y2="200" stroke="#fbbf24" stroke-width="3"/>
+                            <!-- Neck -->
+                            <path d="M84 98 L84 126 C92 134 108 134 116 126 L116 98 Z" fill="#d99f77" stroke="#000" stroke-width="3.5"/>
+                            <!-- Head / Ears -->
+                            <ellipse cx="64" cy="78" rx="6" ry="10" fill="#d99f77" stroke="#000" stroke-width="3"/>
+                            <ellipse cx="136" cy="78" rx="6" ry="10" fill="#d99f77" stroke="#000" stroke-width="3"/>
+                            <path d="M68 68 C68 42 82 32 100 32 C118 32 132 42 132 68 C132 95 118 112 100 113 C82 112 68 95 68 68 Z" fill="#e5af87" stroke="#000" stroke-width="3.5"/>
+                            <!-- Spiky Dark Hair -->
+                            <path d="M64 68 C60 44 72 24 100 22 C128 24 140 44 136 68 C130 50 118 44 100 44 C82 44 70 50 64 68 Z" fill="#0f172a" stroke="#000" stroke-width="3"/>
+                            <!-- Small Dark Shades -->
+                            <rect x="74" y="64" width="22" height="13" rx="3" fill="#05070a" stroke="#fbbf24" stroke-width="2"/>
+                            <rect x="104" y="64" width="22" height="13" rx="3" fill="#05070a" stroke="#fbbf24" stroke-width="2"/>
+                            <line x1="96" y1="69" x2="104" y2="69" stroke="#fbbf24" stroke-width="2"/>
+                            <line x1="78" y1="73" x2="86" y2="66" stroke="#38bdf8" stroke-width="1.5" opacity="0.8"/>
+                            <line x1="108" y1="73" x2="116" y2="66" stroke="#38bdf8" stroke-width="1.5" opacity="0.8"/>
+                            <!-- Subtle Goatee / Stubble & Confident Smirk -->
+                            <path d="M90 95 C96 99 104 99 110 94" stroke="#000" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                            <path d="M93 102 C97 105 103 105 107 102" stroke="#1e293b" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                        </svg>
                     </div>
-                    <ul class="job-details">
-                        <li> Documented the legacy system end-to-end: Created and secured final sign-off for the comprehensive technical documentation
-                             of the legacy Oracle 6i system, mapping out all database structures, dependencies, and business logic prior to migration. </li>
-
-                        <li> Engineered the APEX HR Core MVP: Built the Minimum Viable Product (MVP) for the HRIS modernization project, transitioning
-                             core modules from legacy Oracle Forms into a web-based Oracle APEX 24.2 environment.</li>
-
-                        <li> Built approval workflows: Designed a multi-level approval workflow engine with full audit tracking, cutting down manual approval delays by over 50%. </li>
-
-                        <li> Integrated Google SSO: Set up a role-based security model integrated directly with Google Workspace login, securing access for users and eliminating traditional password vulnerabilities. </li>
-
-                        <li> Optimized UI and reporting: Developed real-time executive dashboards and used AJAX/ORDS for REST-based dynamic UI components, turning hours of manual report preparation into minutes.</li>
-
-                        <li> Set up Docker containerization: Created a containerized deployment pipeline using Docker and ORDS, standardizing the local development environment. </li>     
-
-                    </ul>
+                    <!-- Online Status Dot -->
+                    <span class="absolute -bottom-1.5 -right-1.5 w-5 h-5 rounded-full bg-[#22c55e] border-[3px]" style="border-color: var(--bg-panel);" title="Available for Remote Opportunities"></span>
                 </div>
 
-               <div class="experience-item">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">System Core Developer (Level 3) </div>
-                            <div class="company-name">Allianz PNB Life</div>
-                        </div>
-                        <div class="job-date">April 2022 – May 2025</div>
-                    </div>
-                    <ul class="job-details">
-                        <li> Led large-scale data migrations: Handled end-to-end data extraction and mapping for millions of records, implementing strict reconciliation to ensure absolute data integrity and zero data loss. </li>
-                        <li> Optimized enterprise databases: Developed and maintained backend architectures using Oracle PL/SQL, resolving system bottlenecks through heavy query tuning and index optimization. </li>
-                        <li> Managed full-lifecycle deployments: Orchestrated system rollouts across DEV, SIT, UAT, and PROD environments, establishing standardized deployment processes to minimize release issues and ensure stable production environments.</li>
-                    </ul>
-                </div>
+                <!-- Character Name & Info -->
+                <div class="flex-1 text-center md:text-left">
+                    <h1 class="font-display font-bold text-4xl sm:text-5xl tracking-tight uppercase mb-1" style="color: var(--text-main);">
+                        NELO PILAPIL
+                    </h1>
+                    <h2 class="font-display font-semibold text-base sm:text-xl tracking-widest uppercase mb-4" style="color: var(--gold);">
+                        SYSTEM ARCHITECT <span style="color: var(--cyan);">|</span> SENIOR ORACLE DEVELOPER
+                    </h2>
 
-               <div class="experience-item">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Software Developer</div>
-                            <div class="company-name">Rapid Inc.(Freelance) </div>
-                        </div>
-                        <div class="job-date">April 2020 – March 2022</div>
-                    </div>
-                    <ul class="job-details">
-                        <li>Built and tested REST APIs: Developed robust API integrations to connect multiple enterprise systems, automating data exchanges and eliminating manual data transfers.</li>
-                        <li>Streamlined web interfaces: Developed modern, user-friendly web interfaces that simplified complex workflows and accelerated daily task execution for end-users.</li>
-                        <li>Deployed internal mobile apps: Created and maintained mobile applications tailored for internal operations, providing reliable, on-the-go system access for over 100 active users.  </li>
-                    </ul>
-                </div>
-
-               <div class="experience-item">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Android Developer</div>
-                            <div class="company-name"> Back Office Solution Inc.  </div>
-                        </div>
-                        <div class="job-date"> 2018 –2019 </div>
-                    </div>
-                    <ul class="job-details">
-                        <li>Designed and developed mobile applications using Android Studio and Kotlin.  </li>
-                        <li>Built and tested APIs (JSON) using Postman for seamless system integration.</li>
-                        <li>Utilized GitHub for version control and collaborative code merges.</li>
-                    </ul>
-                </div>
-
-               <div class="experience-item">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Information System Specialist</div>
-                            <div class="company-name">  2go Group Inc. </div>
-                        </div>
-                        <div class="job-date">2016 –2018  </div>
-                    </div>
-                    <ul class="job-details">
-                        <li>Maintained freight and passage systems using Oracle 10g and ASP.NET.  </li>
-                        <li>Provided IT support by addressing service desk tickets and user concerns.</li>
-                    </ul>
-                </div>
-
-
-               <div class="experience-item">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Junior Programmer</div>
-                            <div class="company-name">Eternal Plans Inc.</div>
-                        </div>
-                        <div class="job-date">2013 –2016</div>
-                    </div>
-                    <ul class="job-details">
-                        <li>Developed and maintained Oracle 10g-based systems using Forms, Reports, and PL/SQL. </li>
-                        <li>Maintain internal messaging systems and database objects such as procedures and triggers.</li>
-                    </ul>
-                </div>
-
-
-            </section>
-<section> 
-    <h3 class="section-title">KEY PROJECT HIGHLIGHTS</h3>
-                    <ul class="job-details">
-                        <li>Legacy System Modernization (APEX HR Core): Engineered the MVP transition of a legacy Oracle 6i Forms & Reports system into a modern, web-based Oracle APEX environment.  </li>
-                        <li>Large-Scale Data Migration: Executed end-to-end data extraction and mapping with strict reconciliation protocols to ensure zero data loss.</li>
-                        <li>Workflow Automation Engine: Built a reusable, multi-level approval engine with comprehensive audit tracking to replace slow, manual workflows.</li>
-                        <li>Executive Dashboard System: Delivered real-time analytics and data visualization dashboards using dynamic REST-based UI components.</li>
-                    </ul>
-</section>      
-
-
- <section class="mt-12">
-    <h3 class="text-sky-400 text-sm font-mono tracking-widest uppercase mb-6 flex items-center gap-2">
-        <i class="fas fa-graduation-cap"></i> Education
-    </h3>
-
-    <div class="bg-slate-800/40 p-6 rounded-2xl border border-slate-700 relative overflow-hidden group hover:border-sky-500/50 transition-all duration-300">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div class="flex items-start gap-4">
-               
-                <div>
-                   <h4 class="text-white font-bold text-lg leading-tight">Bachelor of Science in Computer Science</h4>
-                    <p class="text-sky-400 font-medium mt-1">Asian Institute of Computer Studies (AICS)</p>
-                    <div class="flex items-center gap-3 mt-2 text-xs text-slate-400 uppercase tracking-wider">
-                        <span class="flex items-center gap-1">
-                            <i class="fas fa-map-marker-alt"></i> Caloocan City, PH
+                    <!-- Quick HUD Stat Strip -->
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-5">
+                        <span class="skew-stamp px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase badge-legendary">
+                            <span>12+ YRS EXP</span>
+                        </span>
+                        <span class="skew-stamp px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase badge-rare">
+                            <span>ORACLE 6i → 23ai / APEX</span>
+                        </span>
+                        <span class="skew-stamp px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase badge-legendary">
+                            <span>LEGACY MODERNIZATION</span>
+                        </span>
+                        <span class="skew-stamp px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase badge-active">
+                            <span>REMOTE READY</span>
                         </span>
                     </div>
+
+                    <!-- Contact Links Bar -->
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-xs font-mono">
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 border-2" style="background: var(--bg-inset); border-color: var(--border-edge); color: var(--text-body);">
+                            <i class="fas fa-envelope" style="color: var(--gold);"></i>
+                            <a href="mailto:nelopilapil120192@gmail.com" class="hover:underline">nelopilapil120192@gmail.com</a>
+                            <button id="copy-email-btn" type="button" class="no-print ml-1 px-1.5 py-0.5 text-[10px] font-bold uppercase border border-[#38bdf8] text-[#38bdf8] hover:bg-[#38bdf8] hover:text-[#080a0f] transition-colors" title="Copy Email Address">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 border-2" style="background: var(--bg-inset); border-color: var(--border-edge); color: var(--text-body);">
+                            <i class="fas fa-map-marker-alt" style="color: var(--red);"></i>
+                            Philippines (Remote)
+                        </span>
+
+                        <a href="https://linkedin.com/in/nelo-pilapil-154a1a197/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 border-2 hover:border-[#38bdf8] transition-colors" style="background: var(--bg-inset); border-color: var(--border-edge); color: var(--cyan);">
+                            <i class="fab fa-linkedin"></i>
+                            <span>nelo-pilapil</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- =====================================================
+             01 // PROFESSIONAL SUMMARY
+        ====================================================== -->
+        <section id="summary" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="skew-stamp bg-[#fbbf24] text-[#080a0f] px-3 py-0.5 font-mono text-[11px] font-bold uppercase">
+                    <span>01 // EXECUTIVE BRIEF</span>
+                </span>
+                <h3 class="font-display font-bold text-xl uppercase tracking-wide" style="color: var(--text-main);">
+                    Professional Summary
+                </h3>
+                <div class="hud-divider flex-1 hidden sm:block"></div>
+            </div>
+
+            <div class="comic-panel p-6 sm:p-7 relative">
+                <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-body);">
+                    Senior Oracle Developer and System Architect with <strong style="color: var(--gold);">12+ years of experience</strong> specializing in legacy system modernization and complex data migration. Expert in mapping, extracting, and transitioning legacy architectures (Oracle 6i Forms &amp; Reports) into secure, web-based environments using <strong style="color: var(--text-main);">Oracle APEX</strong> and <strong style="color: var(--text-main);">ORDS</strong>. Strong technical background in backend database programming, advanced PL/SQL, strict data reconciliation, REST API integration, and deploying isolated environments utilizing Docker.
+                </p>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             02 // TECHNICAL ARSENAL
+        ====================================================== -->
+        <section id="skills" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="skew-stamp bg-[#38bdf8] text-[#080a0f] px-3 py-0.5 font-mono text-[11px] font-bold uppercase">
+                    <span>02 // RPG INVENTORY &amp; TECH STACK</span>
+                </span>
+                <h3 class="font-display font-bold text-xl uppercase tracking-wide" style="color: var(--text-main);">
+                    Technical Arsenal
+                </h3>
+                <div class="hud-divider flex-1 hidden sm:block"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Databases -->
+                <div class="comic-panel p-5">
+                    <div class="flex items-center justify-between mb-4 pb-2 border-b" style="border-color: var(--border-edge);">
+                        <h4 class="font-display font-bold text-sm uppercase tracking-wider flex items-center gap-2" style="color: var(--text-main);">
+                            <i class="fas fa-database" style="color: var(--gold);"></i> Databases
+                        </h4>
+                        <span class="font-mono text-[9px] font-bold uppercase" style="color: var(--text-muted);">SLOT 01</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="badge-legendary px-2.5 py-1 font-mono text-[11px] font-bold uppercase">
+                            ★ Oracle 10g/12c/19c/23ai
+                        </span>
+                        <span class="badge-rare px-2.5 py-1 font-mono text-[11px] font-semibold uppercase">MySQL</span>
+                        <span class="badge-rare px-2.5 py-1 font-mono text-[11px] font-semibold uppercase">MSSQL</span>
+                        <span class="badge-rare px-2.5 py-1 font-mono text-[11px] font-semibold uppercase">AWS RDS</span>
+                    </div>
+                </div>
+
+                <!-- Development -->
+                <div class="comic-panel comic-panel-cyan p-5">
+                    <div class="flex items-center justify-between mb-4 pb-2 border-b" style="border-color: var(--border-edge);">
+                        <h4 class="font-display font-bold text-sm uppercase tracking-wider flex items-center gap-2" style="color: var(--text-main);">
+                            <i class="fas fa-code" style="color: var(--cyan);"></i> Development
+                        </h4>
+                        <span class="font-mono text-[9px] font-bold uppercase" style="color: var(--text-muted);">SLOT 02</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="badge-legendary px-2.5 py-1 font-mono text-[11px] font-bold uppercase">
+                            ★ Oracle APEX
+                        </span>
+                        <span class="badge-legendary px-2.5 py-1 font-mono text-[11px] font-bold uppercase">
+                            ★ PL/SQL Expert
+                        </span>
+                        <span class="badge-rare px-2.5 py-1 font-mono text-[11px] font-semibold uppercase">Java / AngularJS</span>
+                        <span class="badge-rare px-2.5 py-1 font-mono text-[11px] font-semibold uppercase">VB.NET / C#</span>
+                    </div>
+                </div>
+
+                <!-- Infrastructure -->
+                <div class="comic-panel p-5">
+                    <div class="flex items-center justify-between mb-4 pb-2 border-b" style="border-color: var(--border-edge);">
+                        <h4 class="font-display font-bold text-sm uppercase tracking-wider flex items-center gap-2" style="color: var(--text-main);">
+                            <i class="fas fa-server" style="color: var(--red);"></i> Infrastructure
+                        </h4>
+                        <span class="font-mono text-[9px] font-bold uppercase" style="color: var(--text-muted);">SLOT 03</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="badge-legendary px-2.5 py-1 font-mono text-[11px] font-bold uppercase">
+                            ★ Docker
+                        </span>
+                        <span class="badge-legendary px-2.5 py-1 font-mono text-[11px] font-bold uppercase">
+                            ★ OCI Cloud
+                        </span>
+                        <span class="badge-rare px-2.5 py-1 font-mono text-[11px] font-semibold uppercase">ORDS</span>
+                        <span class="badge-rare px-2.5 py-1 font-mono text-[11px] font-semibold uppercase">Git / CI/CD</span>
+                    </div>
                 </div>
             </div>
 
-            <div class="md:text-right">
-                <span class="inline-block px-3 py-1 bg-sky-500/10 text-sky-400 text-[10px] font-bold uppercase tracking-widest rounded-full border border-sky-500/20">
-                    Graduated: May 2013
-                </span>
-                <p class="text-[10px] text-slate-500 mt-2 font-mono italic">
-                    11+ Years of Professional Growth
-                </p>
+            <!-- Tiny Rarity Legend -->
+            <div class="flex items-center gap-4 mt-3 font-mono text-[10px] uppercase tracking-wider" style="color: var(--text-muted);">
+                <span class="inline-flex items-center gap-1.5"><span style="color: var(--gold);">★</span> LEGENDARY (EXPERT)</span>
+                <span class="inline-flex items-center gap-1.5"><span style="color: var(--cyan);">■</span> RARE (CORE STACK)</span>
             </div>
-        </div>
-    </div>
-</section>
+        </section>
 
-<section> 
-    <h3 class="section-title">AVAILABILITY</h3>
-                    <ul class="job-details">
-                        <li>Open to remote contract, freelance, or consulting work.  </li>
-                        <li>•	Open to full relocation with Visa Sponsorship for the right opportunity.  </li>
+        <!-- =====================================================
+             03 // TRAINING & CERTIFICATIONS
+        ====================================================== -->
+        <section id="certifications" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="skew-stamp bg-[#fbbf24] text-[#080a0f] px-3 py-0.5 font-mono text-[11px] font-bold uppercase">
+                    <span>03 // CREDENTIAL BADGES</span>
+                </span>
+                <h3 class="font-display font-bold text-xl uppercase tracking-wide" style="color: var(--text-main);">
+                    Training &amp; Certifications
+                </h3>
+                <div class="hud-divider flex-1 hidden sm:block"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="comic-panel comic-panel-cyan p-6">
+                    <h4 class="font-display font-bold text-base uppercase tracking-wide mb-4 flex items-center gap-2.5" style="color: var(--text-main);">
+                        <i class="fas fa-network-wired" style="color: var(--cyan);"></i>
+                        Networking &amp; Infrastructure
+                    </h4>
+                    <ul class="space-y-3 text-sm" style="color: var(--text-body);">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-check-circle mt-1 shrink-0" style="color: var(--cyan);"></i>
+                            <span>Cisco CCNA 1-4 (Fundamentals to Accessing the WAN)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-check-circle mt-1 shrink-0" style="color: var(--cyan);"></i>
+                            <span>Unix Essentials featuring Solaris 10 Operating System</span>
+                        </li>
                     </ul>
-</section>  
+                </div>
 
+                <div class="comic-panel p-6">
+                    <h4 class="font-display font-bold text-base uppercase tracking-wide mb-4 flex items-center gap-2.5" style="color: var(--text-main);">
+                        <i class="fas fa-laptop-code" style="color: var(--gold);"></i>
+                        Dev &amp; Database Training
+                    </h4>
+                    <ul class="space-y-3 text-sm" style="color: var(--text-body);">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-check-circle mt-1 shrink-0" style="color: var(--gold);"></i>
+                            <span>Oracle Database 10g: Introduction to SQL</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-check-circle mt-1 shrink-0" style="color: var(--gold);"></i>
+                            <span>Java Programming &amp; AngularJS Jumpstart</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-check-circle mt-1 shrink-0" style="color: var(--gold);"></i>
+                            <span>C# Programming Hands-On</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             04 // PROFESSIONAL EXPERIENCE (QUEST LOG TIMELINE)
+        ====================================================== -->
+        <section id="experience" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="skew-stamp bg-[#ef4444] text-white px-3 py-0.5 font-mono text-[11px] font-bold uppercase">
+                    <span>04 // CAREER QUEST LOG</span>
+                </span>
+                <h3 class="font-display font-bold text-xl uppercase tracking-wide" style="color: var(--text-main);">
+                    Professional Experience
+                </h3>
+                <div class="hud-divider flex-1 hidden sm:block"></div>
+            </div>
+
+            <div class="relative pl-6 sm:pl-9 space-y-6">
+                <!-- Vertical Timeline Spine -->
+                <div class="quest-timeline-spine absolute top-2 bottom-2 left-2 sm:left-3 w-[3px]" style="background: linear-gradient(180deg, var(--gold) 0%, var(--cyan) 50%, var(--border-edge) 100%);"></div>
+
+                <!-- STAGE 06: ADMU (ACTIVE) -->
+                <article class="comic-panel p-5 sm:p-6 relative">
+                    <span class="absolute -left-[25px] sm:-left-[33px] top-6 w-4 h-4 rounded-full bg-[#22c55e] border-[3px]" style="border-color: var(--border-ink); box-shadow: 0 0 10px rgba(34,197,94,0.8);"></span>
+
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3 pb-3 border-b" style="border-color: var(--border-edge);">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <span class="badge-active px-2 py-0.5 font-mono text-[10px] font-bold uppercase">● ACTIVE MISSION</span>
+                                <span class="font-mono text-[10px] font-bold uppercase" style="color: var(--text-muted);">STAGE 06</span>
+                            </div>
+                            <h4 class="font-display font-bold text-lg sm:text-xl" style="color: var(--text-main);">
+                                Senior Oracle Developer (Independent Contractor)
+                            </h4>
+                            <p class="font-mono text-xs sm:text-sm font-semibold" style="color: var(--gold);">
+                                Ateneo de Manila University (ADMU)
+                            </p>
+                        </div>
+                        <span class="font-mono text-xs font-bold shrink-0 px-2.5 py-1 border self-start" style="background: var(--bg-inset); border-color: var(--border-edge); color: var(--cyan);">
+                            Oct 2025 – Present
+                        </span>
+                    </div>
+
+                    <ul class="space-y-2 text-sm" style="color: var(--text-body);">
+                        <li class="flex items-start gap-2.5"><span style="color: var(--gold);">▸</span><span>Documented the legacy system end-to-end: Created and secured final sign-off for the comprehensive technical documentation of the legacy Oracle 6i system, mapping out all database structures, dependencies, and business logic prior to migration.</span></li>
+                        <li class="flex items-start gap-2.5"><span style="color: var(--gold);">▸</span><span>Engineered the APEX HR Core MVP: Built the Minimum Viable Product (MVP) for the HRIS modernization project, transitioning core modules from legacy Oracle Forms into a web-based Oracle APEX 24.2 environment.</span></li>
+                        <li class="flex items-start gap-2.5"><span style="color: var(--gold);">▸</span><span>Built approval workflows: Designed a multi-level approval workflow engine with full audit tracking, cutting down manual approval delays by over 50%.</span></li>
+                        <li class="flex items-start gap-2.5"><span style="color: var(--gold);">▸</span><span>Integrated Google SSO: Set up a role-based security model integrated directly with Google Workspace login, securing access for users and eliminating traditional password vulnerabilities.</span></li>
+                        <li class="flex items-start gap-2.5"><span style="color: var(--gold);">▸</span><span>Optimized UI and reporting: Developed real-time executive dashboards and used AJAX/ORDS for REST-based dynamic UI components, turning hours of manual report preparation into minutes.</span></li>
+                        <li class="flex items-start gap-2.5"><span style="color: var(--gold);">▸</span><span>Set up Docker containerization: Created a containerized deployment pipeline using Docker and ORDS, standardizing the local development environment.</span></li>
+                    </ul>
+                </article>
+
+                <!-- STAGE 05: ALLIANZ -->
+                <article class="comic-panel comic-panel-cyan p-5 sm:p-6 relative">
+                    <span class="absolute -left-[25px] sm:-left-[33px] top-6 w-4 h-4 rounded-full bg-[#fbbf24] border-[3px]" style="border-color: var(--border-ink);"></span>
+
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3 pb-3 border-b" style="border-color: var(--border-edge);">
+                        <div>
+                            <span class="font-mono text-[10px] font-bold uppercase block mb-1" style="color: var(--text-muted);">STAGE 05</span>
+                            <h4 class="font-display font-bold text-lg sm:text-xl" style="color: var(--text-main);">
+                                System Core Developer (Level 3)
+                            </h4>
+                            <p class="font-mono text-xs sm:text-sm font-semibold" style="color: var(--cyan);">
+                                Allianz PNB Life
+                            </p>
+                        </div>
+                        <span class="font-mono text-xs font-bold shrink-0 px-2.5 py-1 border self-start" style="background: var(--bg-inset); border-color: var(--border-edge); color: var(--text-muted);">
+                            April 2022 – May 2025
+                        </span>
+                    </div>
+
+                    <ul class="space-y-2 text-sm" style="color: var(--text-body);">
+                        <li class="flex items-start gap-2.5"><span style="color: var(--cyan);">▸</span><span>Led large-scale data migrations: Handled end-to-end data extraction and mapping for millions of records, implementing strict reconciliation to ensure absolute data integrity and zero data loss.</span></li>
+                        <li class="flex items-start gap-2.5"><span style="color: var(--cyan);">▸</span><span>Optimized enterprise databases: Developed and maintained backend architectures using Oracle PL/SQL, resolving system bottlenecks through heavy query tuning and index optimization.</span></li>
+                        <li class="flex items-start gap-2.5"><span style="color: var(--cyan);">▸</span><span>Managed full-lifecycle deployments: Orchestrated system rollouts across DEV, SIT, UAT, and PROD environments, establishing standardized deployment processes to minimize release issues and ensure stable production environments.</span></li>
+                    </ul>
+                </article>
+
+                <!-- STAGE 04: RAPID INC -->
+                <article class="comic-panel p-5 sm:p-6 relative">
+                    <span class="absolute -left-[25px] sm:-left-[33px] top-6 w-4 h-4 rounded-full bg-[#38bdf8] border-[3px]" style="border-color: var(--border-ink);"></span>
+
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3 pb-3 border-b" style="border-color: var(--border-edge);">
+                        <div>
+                            <span class="font-mono text-[10px] font-bold uppercase block mb-1" style="color: var(--text-muted);">STAGE 04</span>
+                            <h4 class="font-display font-bold text-lg sm:text-xl" style="color: var(--text-main);">
+                                Software Developer
+                            </h4>
+                            <p class="font-mono text-xs sm:text-sm font-semibold" style="color: var(--gold);">
+                                Rapid Inc. (Freelance)
+                            </p>
+                        </div>
+                        <span class="font-mono text-xs font-bold shrink-0 px-2.5 py-1 border self-start" style="background: var(--bg-inset); border-color: var(--border-edge); color: var(--text-muted);">
+                            April 2020 – March 2022
+                        </span>
+                    </div>
+
+                    <ul class="space-y-2 text-sm" style="color: var(--text-body);">
+                        <li class="flex items-start gap-2.5"><span style="color: var(--gold);">▸</span><span>Built and tested REST APIs: Developed robust API integrations to connect multiple enterprise systems, automating data exchanges and eliminating manual data transfers.</span></li>
+                        <li class="flex items-start gap-2.5"><span style="color: var(--gold);">▸</span><span>Streamlined web interfaces: Developed modern, user-friendly web interfaces that simplified complex workflows and accelerated daily task execution for end-users.</span></li>
+                        <li class="flex items-start gap-2.5"><span style="color: var(--gold);">▸</span><span>Deployed internal mobile apps: Created and maintained mobile applications tailored for internal operations, providing reliable, on-the-go system access for over 100 active users.</span></li>
+                    </ul>
+                </article>
+
+                <!-- STAGE 03: BACK OFFICE SOLUTION INC -->
+                <article class="comic-panel comic-panel-cyan p-5 sm:p-6 relative">
+                    <span class="absolute -left-[25px] sm:-left-[33px] top-6 w-4 h-4 rounded-full bg-[#38bdf8] border-[3px]" style="border-color: var(--border-ink);"></span>
+
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3 pb-3 border-b" style="border-color: var(--border-edge);">
+                        <div>
+                            <span class="font-mono text-[10px] font-bold uppercase block mb-1" style="color: var(--text-muted);">STAGE 03</span>
+                            <h4 class="font-display font-bold text-lg sm:text-xl" style="color: var(--text-main);">
+                                Android Developer
+                            </h4>
+                            <p class="font-mono text-xs sm:text-sm font-semibold" style="color: var(--cyan);">
+                                Back Office Solution Inc.
+                            </p>
+                        </div>
+                        <span class="font-mono text-xs font-bold shrink-0 px-2.5 py-1 border self-start" style="background: var(--bg-inset); border-color: var(--border-edge); color: var(--text-muted);">
+                            2018 – 2019
+                        </span>
+                    </div>
+
+                    <ul class="space-y-2 text-sm" style="color: var(--text-body);">
+                        <li class="flex items-start gap-2.5"><span style="color: var(--cyan);">▸</span><span>Designed and developed mobile applications using Android Studio and Kotlin.</span></li>
+                        <li class="flex items-start gap-2.5"><span style="color: var(--cyan);">▸</span><span>Built and tested APIs (JSON) using Postman for seamless system integration.</span></li>
+                        <li class="flex items-start gap-2.5"><span style="color: var(--cyan);">▸</span><span>Utilized GitHub for version control and collaborative code merges.</span></li>
+                    </ul>
+                </article>
+
+                <!-- STAGE 02: 2GO GROUP INC -->
+                <article class="comic-panel p-5 sm:p-6 relative">
+                    <span class="absolute -left-[25px] sm:-left-[33px] top-6 w-4 h-4 rounded-full bg-[#fbbf24] border-[3px]" style="border-color: var(--border-ink);"></span>
+
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3 pb-3 border-b" style="border-color: var(--border-edge);">
+                        <div>
+                            <span class="font-mono text-[10px] font-bold uppercase block mb-1" style="color: var(--text-muted);">STAGE 02</span>
+                            <h4 class="font-display font-bold text-lg sm:text-xl" style="color: var(--text-main);">
+                                Information System Specialist
+                            </h4>
+                            <p class="font-mono text-xs sm:text-sm font-semibold" style="color: var(--gold);">
+                                2go Group Inc.
+                            </p>
+                        </div>
+                        <span class="font-mono text-xs font-bold shrink-0 px-2.5 py-1 border self-start" style="background: var(--bg-inset); border-color: var(--border-edge); color: var(--text-muted);">
+                            2016 – 2018
+                        </span>
+                    </div>
+
+                    <ul class="space-y-2 text-sm" style="color: var(--text-body);">
+                        <li class="flex items-start gap-2.5"><span style="color: var(--gold);">▸</span><span>Maintained freight and passage systems using Oracle 10g and ASP.NET.</span></li>
+                        <li class="flex items-start gap-2.5"><span style="color: var(--gold);">▸</span><span>Provided IT support by addressing service desk tickets and user concerns.</span></li>
+                    </ul>
+                </article>
+
+                <!-- STAGE 01: ETERNAL PLANS INC -->
+                <article class="comic-panel comic-panel-cyan p-5 sm:p-6 relative">
+                    <span class="absolute -left-[25px] sm:-left-[33px] top-6 w-4 h-4 rounded-full bg-[#ef4444] border-[3px]" style="border-color: var(--border-ink);"></span>
+
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3 pb-3 border-b" style="border-color: var(--border-edge);">
+                        <div>
+                            <span class="font-mono text-[10px] font-bold uppercase block mb-1" style="color: var(--text-muted);">STAGE 01</span>
+                            <h4 class="font-display font-bold text-lg sm:text-xl" style="color: var(--text-main);">
+                                Junior Programmer
+                            </h4>
+                            <p class="font-mono text-xs sm:text-sm font-semibold" style="color: var(--cyan);">
+                                Eternal Plans Inc.
+                            </p>
+                        </div>
+                        <span class="font-mono text-xs font-bold shrink-0 px-2.5 py-1 border self-start" style="background: var(--bg-inset); border-color: var(--border-edge); color: var(--text-muted);">
+                            2013 – 2016
+                        </span>
+                    </div>
+
+                    <ul class="space-y-2 text-sm" style="color: var(--text-body);">
+                        <li class="flex items-start gap-2.5"><span style="color: var(--cyan);">▸</span><span>Developed and maintained Oracle 10g-based systems using Forms, Reports, and PL/SQL.</span></li>
+                        <li class="flex items-start gap-2.5"><span style="color: var(--cyan);">▸</span><span>Maintained internal messaging systems and database objects such as procedures and triggers.</span></li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             05 // KEY PROJECT HIGHLIGHTS (2x2 GRID)
+        ====================================================== -->
+        <section id="projects" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="skew-stamp bg-[#38bdf8] text-[#080a0f] px-3 py-0.5 font-mono text-[11px] font-bold uppercase">
+                    <span>05 // FEATURED MISSIONS</span>
+                </span>
+                <h3 class="font-display font-bold text-xl uppercase tracking-wide" style="color: var(--text-main);">
+                    Key Project Highlights
+                </h3>
+                <div class="hud-divider flex-1 hidden sm:block"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="comic-panel p-5 border-l-4" style="border-left-color: var(--gold);">
+                    <h4 class="font-display font-bold text-base uppercase mb-2 flex items-center gap-2" style="color: var(--text-main);">
+                        <i class="fas fa-rocket" style="color: var(--gold);"></i>
+                        Legacy System Modernization (APEX HR Core)
+                    </h4>
+                    <p class="text-sm" style="color: var(--text-body);">
+                        Engineered the MVP transition of a legacy Oracle 6i Forms &amp; Reports system into a modern, web-based Oracle APEX environment.
+                    </p>
+                </div>
+
+                <div class="comic-panel comic-panel-cyan p-5 border-l-4" style="border-left-color: var(--cyan);">
+                    <h4 class="font-display font-bold text-base uppercase mb-2 flex items-center gap-2" style="color: var(--text-main);">
+                        <i class="fas fa-database" style="color: var(--cyan);"></i>
+                        Large-Scale Data Migration
+                    </h4>
+                    <p class="text-sm" style="color: var(--text-body);">
+                        Executed end-to-end data extraction and mapping with strict reconciliation protocols to ensure zero data loss.
+                    </p>
+                </div>
+
+                <div class="comic-panel p-5 border-l-4" style="border-left-color: var(--red);">
+                    <h4 class="font-display font-bold text-base uppercase mb-2 flex items-center gap-2" style="color: var(--text-main);">
+                        <i class="fas fa-project-diagram" style="color: var(--red);"></i>
+                        Workflow Automation Engine
+                    </h4>
+                    <p class="text-sm" style="color: var(--text-body);">
+                        Built a reusable, multi-level approval engine with comprehensive audit tracking to replace slow, manual workflows.
+                    </p>
+                </div>
+
+                <div class="comic-panel comic-panel-cyan p-5 border-l-4" style="border-left-color: var(--gold);">
+                    <h4 class="font-display font-bold text-base uppercase mb-2 flex items-center gap-2" style="color: var(--text-main);">
+                        <i class="fas fa-chart-line" style="color: var(--gold);"></i>
+                        Executive Dashboard System
+                    </h4>
+                    <p class="text-sm" style="color: var(--text-body);">
+                        Delivered real-time analytics and data visualization dashboards using dynamic REST-based UI components.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             06 // EDUCATION
+        ====================================================== -->
+        <section id="education" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="skew-stamp bg-[#fbbf24] text-[#080a0f] px-3 py-0.5 font-mono text-[11px] font-bold uppercase">
+                    <span>06 // ORIGIN ARCHIVE</span>
+                </span>
+                <h3 class="font-display font-bold text-xl uppercase tracking-wide" style="color: var(--text-main);">
+                    Education
+                </h3>
+                <div class="hud-divider flex-1 hidden sm:block"></div>
+            </div>
+
+            <div class="comic-panel p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 shrink-0 flex items-center justify-center border-2" style="background: var(--bg-inset); border-color: var(--gold); color: var(--gold);">
+                        <i class="fas fa-graduation-cap text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-display font-bold text-lg sm:text-xl leading-tight" style="color: var(--text-main);">
+                            Bachelor of Science in Computer Science
+                        </h4>
+                        <p class="font-mono text-sm font-semibold mt-1" style="color: var(--cyan);">
+                            Asian Institute of Computer Studies (AICS)
+                        </p>
+                        <p class="font-mono text-xs mt-1.5" style="color: var(--text-muted);">
+                            <i class="fas fa-map-marker-alt mr-1" style="color: var(--red);"></i> Caloocan City, PH
+                        </p>
+                    </div>
+                </div>
+
+                <div class="md:text-right shrink-0">
+                    <span class="skew-stamp bg-[#fbbf24] text-[#080a0f] px-3 py-1 font-mono text-xs font-bold uppercase">
+                        <span>GRADUATED: MAY 2013</span>
+                    </span>
+                    <p class="font-mono text-[11px] mt-2" style="color: var(--text-muted);">
+                        12+ Years of Professional Growth
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             07 // AVAILABILITY
+        ====================================================== -->
+        <section id="availability" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="skew-stamp bg-[#22c55e] text-[#080a0f] px-3 py-0.5 font-mono text-[11px] font-bold uppercase">
+                    <span>07 // DEPLOYMENT STATUS</span>
+                </span>
+                <h3 class="font-display font-bold text-xl uppercase tracking-wide" style="color: var(--text-main);">
+                    Availability
+                </h3>
+                <div class="hud-divider flex-1 hidden sm:block"></div>
+            </div>
+
+            <div class="comic-panel-static p-6 border-l-4" style="border-left-color: #22c55e;">
+                <ul class="space-y-3 text-sm sm:text-base font-medium" style="color: var(--text-body);">
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-globe mt-1 shrink-0" style="color: var(--gold);"></i>
+                        <span>Open to remote contract, freelance, or consulting work.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-plane-departure mt-1 shrink-0" style="color: var(--cyan);"></i>
+                        <span>Open to full relocation with Visa Sponsorship for the right opportunity.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             FOOTER + OFF-DUTY RIDER EASTER EGG
+        ====================================================== -->
+        <footer class="pt-6 pb-8 text-center border-t-2" style="border-color: var(--border-edge);">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="font-mono text-xs" style="color: var(--text-muted);">
+                    © 2026 <strong style="color: var(--gold);">Nelo Pilapil</strong>. Built with Passion, Coffee &amp; PL/SQL.
+                </p>
+
+                <!-- Interactive Yamaha-style Motorcycle Badge (Hidden in Print) -->
+                <button id="bike-btn" type="button" class="no-print inline-flex items-center gap-2 px-3 py-1.5 border-2 font-mono text-[10px] font-bold uppercase hover:border-[#fbbf24] transition-colors cursor-pointer" style="background: var(--bg-panel); border-color: var(--border-edge); color: var(--text-muted);" title="Off-Duty Rider">
+                    <svg id="mini-bike" viewBox="0 0 80 42" class="w-9 h-5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="16" cy="30" r="9" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5"/>
+                        <circle cx="64" cy="30" r="9" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5"/>
+                        <path d="M16 30 L38 26 L56 14 L64 30" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M22 18 L48 16 L58 21 L34 25 Z" fill="#1d4ed8" stroke="#000" stroke-width="1.5"/>
+                        <line x1="56" y1="14" x2="64" y2="10" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                    <span>Off-Duty Rider</span>
+                </button>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Floating Comic Toast Notification (.no-print) -->
+    <div id="comic-toast" class="no-print fixed bottom-5 right-5 z-[100] pointer-events-none opacity-0 translate-y-4 transition-all duration-300 max-w-xs">
+        <div class="px-4 py-3 border-[3px] border-[#fbbf24] shadow-[5px_5px_0_#ef4444] flex items-center gap-3" style="background: #080a0f;">
+            <span id="toast-stamp" class="font-display font-bold text-sm uppercase text-[#ef4444] shrink-0">COPIED!</span>
+            <span id="toast-msg" class="font-mono text-xs text-slate-100 leading-snug">Copied to clipboard!</span>
         </div>
     </div>
 
+    <!-- =========================================================
+         VANILLA JAVASCRIPT
+    ========================================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* 1. Toast Notification Helper */
+            const toastEl = document.getElementById('comic-toast');
+            const toastStamp = document.getElementById('toast-stamp');
+            const toastMsg = document.getElementById('toast-msg');
+            let toastTimer = null;
+
+            function showToast(stamp, message) {
+                toastStamp.textContent = stamp;
+                toastMsg.textContent = message;
+                toastEl.classList.remove('opacity-0', 'translate-y-4');
+                toastEl.classList.add('opacity-100', 'translate-y-0');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.add('opacity-0', 'translate-y-4');
+                    toastEl.classList.remove('opacity-100', 'translate-y-0');
+                }, 3000);
+            }
+
+            /* 2. Ink-Saver Light Mode / Dark Mode Toggle */
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            const themeLabel = document.getElementById('theme-label');
+
+            themeToggle.addEventListener('click', () => {
+                const isLight = document.body.classList.toggle('light-mode');
+                themeIcon.className = isLight ? 'fas fa-moon' : 'fas fa-sun';
+                themeLabel.textContent = isLight ? 'Dark Mode' : 'Ink-Saver';
+                showToast(isLight ? 'PRINT VIEW' : 'HUD VIEW', isLight ? 'Ink-Saver light mode enabled.' : 'Dark Neo-Comic HUD restored.');
+            });
+
+            /* 3. Click-to-Copy Email (iframe-safe execCommand fallback) */
+            const copyEmailBtn = document.getElementById('copy-email-btn');
+            copyEmailBtn.addEventListener('click', () => {
+                const email = 'nelopilapil120192@gmail.com';
+                const tempInput = document.createElement('textarea');
+                tempInput.value = email;
+                tempInput.setAttribute('readonly', '');
+                tempInput.style.position = 'absolute';
+                tempInput.style.left = '-9999px';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('COPIED!', 'COPIED TO CLIPBOARD!');
+                } catch (err) {
+                    showToast('EMAIL', email);
+                }
+                document.body.removeChild(tempInput);
+            });
+
+            /* 4. Yamaha Motorcycle Footer Easter Egg */
+            const bikeBtn = document.getElementById('bike-btn');
+            const miniBike = document.getElementById('mini-bike');
+
+            bikeBtn.addEventListener('click', () => {
+                miniBike.classList.remove('bike-revving');
+                void miniBike.offsetWidth; // trigger reflow
+                miniBike.classList.add('bike-revving');
+                showToast('BRAAAP!', "When I'm not tuning PL/SQL, I'm out on scenic roads.");
+            });
+        });
+    </script>
 </body>
 </html>

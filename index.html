@@ -3,383 +3,1584 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nelo Pilapil | Senior System Architect</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>Nelo Pilapil | Senior System Architect — The Legacy-to-Modern Quest</title>
+    <!-- Google Fonts: Archivo Black, Bangers, JetBrains Mono, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bangers&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        /* Smooth Scrolling */
-        html { scroll-behavior: smooth; }
-        body { background-color: #0f172a; color: #f8fafc; padding-top: 80px; }
-        .glow { text-shadow: 0 0 10px rgba(56, 189, 248, 0.5); }
-
-        /* Hamburger Animation */
-        .open .bar1 { transform: rotate(-45deg) translate(-5px, 6px); }
-        .open .bar2 { opacity: 0; }
-        .open .bar3 { transform: rotate(45deg) translate(-5px, -6px); }
-
-        /* Prevent scrolling when menu is open */
-        .overflow-hidden { overflow: hidden; }
-
-        /* Bulletproof Mobile Menu */
-        .mobile-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
-            background-color: #0f172a; z-index: 90;
-            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem;
-            transform: translateX(100%); transition: transform 0.3s ease-in-out;
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#09090d',
+                        panel: '#12121a',
+                        panelLight: '#191926',
+                        ink: '#262633',
+                        gold: '#fbbf24',
+                        goldDeep: '#f59e0b',
+                        neonRed: '#ff2e4c',
+                        neonRedDeep: '#ef4444',
+                        offWhite: '#f8fafc',
+                    },
+                    fontFamily: {
+                        display: ['"Archivo Black"', 'sans-serif'],
+                        comic: ['"Bangers"', 'cursive'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
         }
-        .mobile-overlay.menu-active { transform: translateX(0); }
-        .mobile-link { color: #94a3b8; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 0.15em; font-weight: bold; text-decoration: none; transition: 0.3s; }
-        .mobile-link:hover { color: #38bdf8; }
+    </script>
+    <style>
+        /* =========================================================
+           BASE & BLUEPRINT / HALFTONE TEXTURES
+        ========================================================= */
+        html, body {
+            background-color: #09090d;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            padding-top: 76px;
+            background-image:
+                linear-gradient(to right, rgba(251, 191, 36, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(251, 191, 36, 0.035) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Subtle Halftone Dot Overlay Utility */
+        .halftone-bg {
+            background-image: radial-gradient(rgba(251, 191, 36, 0.14) 1px, transparent 1px);
+            background-size: 12px 12px;
+        }
+        .halftone-red {
+            background-image: radial-gradient(rgba(255, 46, 76, 0.16) 1.2px, transparent 1.2px);
+            background-size: 11px 11px;
+        }
+        .halftone-dark {
+            background-image: radial-gradient(rgba(0, 0, 0, 0.55) 1.5px, transparent 1.5px);
+            background-size: 8px 8px;
+        }
+
+        /* =========================================================
+           NEO-COMIC BORDERS & HARD-OFFSET SHADOWS
+        ========================================================= */
+        .comic-card {
+            background-color: #12121a;
+            border: 3px solid #262633;
+            box-shadow: 6px 6px 0px #000000;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .comic-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: #fbbf24;
+            box-shadow: 9px 9px 0px #fbbf24;
+        }
+
+        .comic-card-red:hover {
+            transform: translate(-3px, -3px);
+            border-color: #ff2e4c;
+            box-shadow: 9px 9px 0px #ff2e4c;
+        }
+
+        .comic-panel-gold {
+            background-color: #12121a;
+            border: 3px solid #fbbf24;
+            box-shadow: 6px 6px 0px #000000, 9px 9px 0px rgba(251, 191, 36, 0.25);
+        }
+
+        .comic-panel-red {
+            background-color: #12121a;
+            border: 3px solid #ff2e4c;
+            box-shadow: 6px 6px 0px #000000;
+        }
+
+        .comic-btn {
+            border: 3px solid #000000;
+            box-shadow: 5px 5px 0px #000000;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+            cursor: pointer;
+        }
+        .comic-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0px #000000;
+        }
+        .comic-btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: 1px 1px 0px #000000;
+        }
+
+        .comic-btn-gold {
+            background-color: #fbbf24;
+            color: #09090d;
+            border: 3px solid #000000;
+            box-shadow: 5px 5px 0px #ff2e4c;
+        }
+        .comic-btn-gold:hover {
+            background-color: #f59e0b;
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0px #ff2e4c;
+        }
+        .comic-btn-gold:active {
+            transform: translate(3px, 3px);
+            box-shadow: 1px 1px 0px #ff2e4c;
+        }
+
+        .comic-btn-red {
+            background-color: #12121a;
+            color: #ff2e4c;
+            border: 3px solid #ff2e4c;
+            box-shadow: 5px 5px 0px #000000;
+        }
+        .comic-btn-red:hover {
+            background-color: #ff2e4c;
+            color: #f8fafc;
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0px #000000;
+        }
+        .comic-btn-red:active {
+            transform: translate(3px, 3px);
+            box-shadow: 1px 1px 0px #000000;
+        }
+
+        /* Corner Notches */
+        .corner-notch {
+            clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+        }
+
+        /* Comic Stamp Typography */
+        .stamp-tag {
+            font-family: 'Bangers', cursive;
+            letter-spacing: 0.08em;
+        }
+
+        /* Text glow accents */
+        .glow-gold { text-shadow: 0 0 18px rgba(251, 191, 36, 0.35); }
+        .glow-red { text-shadow: 0 0 16px rgba(255, 46, 76, 0.45); }
+
+        /* =========================================================
+           HERO AVATAR & SPEECH BUBBLE ANIMATIONS
+        ========================================================= */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .float-slow {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        @keyframes orbitSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .orbit-ring {
+            animation: orbitSpin 22s linear infinite;
+        }
+
+        @keyframes popStamp {
+            0% { transform: scale(0.3) rotate(-14deg); opacity: 0; }
+            45% { transform: scale(1.2) rotate(6deg); opacity: 1; }
+            75% { transform: scale(0.95) rotate(-4deg); opacity: 1; }
+            100% { transform: scale(1) rotate(-3deg); opacity: 0; }
+        }
+        .burst-animate {
+            animation: popStamp 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -14px;
+            left: 34px;
+            border-width: 14px 12px 0 0;
+            border-style: solid;
+            border-color: #000000 transparent transparent transparent;
+        }
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -9px;
+            left: 37px;
+            border-width: 10px 9px 0 0;
+            border-style: solid;
+            border-color: #f8fafc transparent transparent transparent;
+            z-index: 2;
+        }
+
+        /* =========================================================
+           QUEST MAP PULSE & CONNECTOR
+        ========================================================= */
+        @keyframes pulseGold {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.55), 5px 5px 0px #000000; }
+            50% { box-shadow: 0 0 0 10px rgba(251, 191, 36, 0), 5px 5px 0px #000000; }
+        }
+        .node-active {
+            border-color: #fbbf24 !important;
+            background-color: #191926 !important;
+            animation: pulseGold 2.2s infinite;
+        }
+
+        /* Animated Dashed Connector */
+        @keyframes dashMove {
+            to { background-position: 36px 0; }
+        }
+        .neon-dash-line {
+            background-image: linear-gradient(90deg, #fbbf24 50%, transparent 50%);
+            background-size: 18px 4px;
+            background-repeat: repeat-x;
+            animation: dashMove 1.4s linear infinite;
+        }
+
+        /* =========================================================
+           MOBILE HAMBURGER & OVERLAY
+        ========================================================= */
+        .open .bar1 { transform: rotate(-45deg) translate(-5px, 6px); background-color: #ff2e4c; }
+        .open .bar2 { opacity: 0; }
+        .open .bar3 { transform: rotate(45deg) translate(-5px, -6px); background-color: #ff2e4c; }
+
+        .mobile-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: #09090d;
+            z-index: 90;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.75rem;
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .mobile-overlay.menu-active {
+            transform: translateX(0);
+        }
+
+        /* =========================================================
+           YAMAHA MOTORCYCLE EASTER EGG ANIMATION
+        ========================================================= */
+        @keyframes bikeRideAcross {
+            0% {
+                transform: translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            10% {
+                transform: translateX(-12px) rotate(-6deg); /* slight rev/wheelie prep */
+            }
+            20% {
+                transform: translateX(15px) rotate(-9deg); /* wheelie launch */
+            }
+            65% {
+                transform: translateX(70vw) rotate(-3deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(115vw) rotate(0deg);
+                opacity: 0;
+            }
+        }
+        .bike-riding {
+            animation: bikeRideAcross 1.9s cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
+        }
+
+        @keyframes tailStreak {
+            0% { opacity: 0; width: 0px; }
+            20% { opacity: 0.9; width: 95px; }
+            100% { opacity: 0; width: 160px; }
+        }
+        .streak-active {
+            animation: tailStreak 1.8s ease-out forwards;
+        }
+
+        @keyframes puffFade {
+            0% { transform: scale(0.4) translate(0, 0); opacity: 0.9; }
+            100% { transform: scale(1.8) translate(-45px, -18px); opacity: 0; }
+        }
+        .smoke-active {
+            animation: puffFade 0.85s ease-out forwards;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .float-slow, .orbit-ring, .neon-dash-line, .node-active, .bike-riding {
+                animation: none !important;
+            }
+        }
     </style>
 </head>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
 
-<body class="font-sans leading-relaxed tracking-wide">
+    <!-- =========================================================
+         1. FIXED NEO-COMIC NAVBAR + SCROLL QUEST XP BAR
+    ========================================================= -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-obsidian/95 backdrop-blur-md border-b-2 border-ink">
+        <div class="max-w-6xl mx-auto px-5 py-3.5 flex justify-between items-center">
+            <!-- Brand Emblem -->
+            <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                <span class="relative inline-flex items-center justify-center w-10 h-10 bg-panel border-2 border-gold shadow-[3px_3px_0px_#000] font-display text-gold text-base tracking-tighter group-hover:-translate-y-0.5 transition-transform">
+                    NP
+                    <span class="absolute -top-1.5 -right-1.5 w-3 h-3 rounded-full bg-neonRed border-2 border-obsidian shadow-[0_0_8px_#ff2e4c]"></span>
+                </span>
+                <span class="font-mono font-bold text-xs sm:text-sm tracking-wider text-offWhite hidden sm:inline">
+                    <span class="text-ink mr-1">|</span> SYSTEM ARCHITECT
+                </span>
+            </a>
 
-    <nav class="fixed top-0 left-0 w-full z-50 bg-[#0f172a]/90 backdrop-blur-md border-b border-slate-800">
-        <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="text-sky-400 font-mono font-bold text-xl">NP| SYSTEM ARCHITECT<span class="text-slate-500">...</span></div>
-
-            <div class="hidden md:flex items-center gap-8 text-xs uppercase tracking-widest font-semibold">
-                <a href="#about" class="text-slate-400 hover:text-sky-400 transition">About</a>
-                <a href="#projects" class="text-slate-400 hover:text-sky-400 transition">Projects</a>
-                <a href="#skills" class="text-slate-400 hover:text-sky-400 transition">Tech Stack</a>
-                <a href="resume.html" target="_blank" class="text-slate-400 hover:text-sky-400 transition">Resume</a>
-                <a href="mailto:nelopilapil120192@gmail.com" class="border border-sky-400/50 px-4 py-2 rounded-full text-sky-400 hover:bg-sky-400 hover:text-slate-900 transition shadow-[0_0_15px_rgba(56,189,248,0.1)]">Contact</a>
+            <!-- Desktop Navigation -->
+            <div class="hidden lg:flex items-center gap-6 font-mono text-xs uppercase tracking-wider font-semibold">
+                <a href="#about" class="text-slate-300 hover:text-gold transition-colors">About</a>
+                <a href="#quest-map" class="text-slate-300 hover:text-gold transition-colors">Quest Map</a>
+                <a href="#skills" class="text-slate-300 hover:text-gold transition-colors">Inventory</a>
+                <a href="#projects" class="text-slate-300 hover:text-gold transition-colors">HURIS</a>
+                <a href="#workflow" class="text-slate-300 hover:text-gold transition-colors">Blueprint</a>
+                <a href="#expertise" class="text-slate-300 hover:text-gold transition-colors">Services</a>
+                <a href="resume.html" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-neonRed transition-colors">
+                    Resume <i class="fas fa-arrow-up-right-from-square text-[10px] ml-0.5"></i>
+                </a>
+                <a href="mailto:nelopilapil120192@gmail.com" class="comic-btn-gold font-display text-xs px-4 py-2 uppercase tracking-wider">
+                    Contact
+                </a>
             </div>
 
-            <button id="menu-btn" class="block md:hidden focus:outline-none relative z-[100]" aria-label="Menu">
-                <div class="w-6 h-0.5 bg-sky-400 mb-1.5 transition-all duration-300 bar1"></div>
-                <div class="w-6 h-0.5 bg-sky-400 mb-1.5 transition-all duration-300 bar2"></div>
-                <div class="w-6 h-0.5 bg-sky-400 transition-all duration-300 bar3"></div>
+            <!-- Mobile Hamburger -->
+            <button id="menu-btn" class="block lg:hidden p-2 focus:outline-none relative z-[100]" aria-label="Toggle navigation menu" aria-expanded="false">
+                <div class="w-7 h-0.5 bg-gold mb-1.5 transition-all duration-300 bar1"></div>
+                <div class="w-7 h-0.5 bg-gold mb-1.5 transition-all duration-300 bar2"></div>
+                <div class="w-7 h-0.5 bg-gold transition-all duration-300 bar3"></div>
             </button>
         </div>
 
-        <div id="mobile-menu" class="mobile-overlay">
-            <a href="#about" class="mobile-link">About</a>
-            <a href="#projects" class="mobile-link">Projects</a>
-            <a href="#skills" class="mobile-link">Tech Stack</a>
-            <a href="resume.html" class="mobile-link">Resume</a>
-            <a href="mailto:nelopilapil120192@gmail.com" class="text-sky-400 border border-sky-400 px-8 py-3 rounded-full font-bold uppercase tracking-widest mt-4">Hire Me</a>
+        <!-- Scroll Quest Progress Bar (XP Rail) -->
+        <div class="w-full h-1.5 bg-black/80 relative overflow-hidden">
+            <div id="quest-progress-bar" class="h-full bg-gradient-to-r from-gold via-amber-400 to-neonRed transition-all duration-100 ease-out" style="width: 0%;"></div>
         </div>
     </nav>
 
-    <header class="py-24 px-6 max-w-4xl mx-auto text-center">
-        <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight">
-            Bridging Legacy Systems with <span class="text-sky-400 glow">Modern Cloud Architecture.</span>
-        </h1>
-        <p class="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl mx-auto">
-            Senior System Architect with 11 years of experience. I specialize in <span class="text-slate-200">Legacy Modernization</span> and <span class="text-slate-200">Oracle Enterprise Architecture.</span>
-        </p>
-    </header>
+    <!-- Full-screen Mobile Comic Overlay Menu -->
+    <div id="mobile-menu" class="mobile-overlay halftone-bg lg:hidden">
+        <div class="stamp-tag text-gold text-2xl tracking-widest mb-2 border-2 border-gold px-4 py-1 -rotate-2 bg-panel shadow-[4px_4px_0_#000]">
+            QUEST NAVIGATION
+        </div>
+        <a href="#about" class="mobile-link font-display text-2xl uppercase tracking-wider text-offWhite hover:text-gold transition">About</a>
+        <a href="#quest-map" class="mobile-link font-display text-2xl uppercase tracking-wider text-offWhite hover:text-gold transition">Quest Map</a>
+        <a href="#skills" class="mobile-link font-display text-2xl uppercase tracking-wider text-offWhite hover:text-gold transition">Inventory</a>
+        <a href="#projects" class="mobile-link font-display text-2xl uppercase tracking-wider text-offWhite hover:text-gold transition">HURIS</a>
+        <a href="#workflow" class="mobile-link font-display text-2xl uppercase tracking-wider text-offWhite hover:text-gold transition">Blueprint</a>
+        <a href="#expertise" class="mobile-link font-display text-2xl uppercase tracking-wider text-offWhite hover:text-gold transition">Services</a>
+        <a href="resume.html" target="_blank" rel="noopener noreferrer" class="mobile-link font-display text-2xl uppercase tracking-wider text-slate-300 hover:text-neonRed transition">Resume ↗</a>
+        <a href="mailto:nelopilapil120192@gmail.com" class="comic-btn-gold font-display text-lg px-8 py-3 uppercase tracking-wider mt-2">
+            Hire Me
+        </a>
+    </div>
 
-    <main class="max-w-5xl mx-auto px-6">
-        
-        <section id="about" class="mb-24 scroll-mt-24">
-            <h3 class="text-sky-400 text-sm font-mono tracking-widest uppercase mb-6 flex items-center gap-2">
-                <i class="fas fa-user-tie"></i> Executive Summary
-            </h3>
-            <div class="bg-slate-800/40 p-8 rounded-2xl border border-slate-700 relative overflow-hidden hover:border-sky-500/30 transition-all">
-                <i class="fas fa-quote-left absolute top-4 left-4 text-slate-700 text-4xl opacity-30"></i>
-                <div class="relative z-10">
-                    <p class="text-lg text-slate-200 leading-relaxed mb-6">
-                        With <span class="text-sky-400 font-bold">11 years of deep technical expertise</span>, I specialize in transforming complex legacy infrastructures into high-performance, cloud-native solutions. As a <span class="text-white font-semibold">System Architect</span>, I thrive at the intersection of database integrity and modern web scalability.
-                    </p>
-                    <p class="text-slate-400 leading-relaxed">
-                        Currently leading the end-to-end modernization of enterprise systems at <span class="text-slate-200 font-medium">Ateneo de Manila University</span>. Operating as a <span class="text-sky-400 font-medium">one-man development team</span>, I am architecting the migration of legacy Oracle 6i environments into a streamlined <span class="text-slate-200 font-medium">Oracle APEX & OCI</span> ecosystem—leveraging Docker for mission-critical deployments.
-                    </p>
+    <!-- =========================================================
+         2. HERO SECTION ("THE LEGACY-TO-MODERN QUEST")
+    ========================================================= -->
+    <header class="relative pt-10 pb-20 md:pt-16 md:pb-28 px-5 overflow-hidden">
+        <!-- Ambient Radial Glows -->
+        <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-gold/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute top-24 -right-24 w-96 h-96 rounded-full bg-neonRed/10 blur-3xl"></div>
+
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            <!-- Left Column: Copy & CTAs -->
+            <div class="lg:col-span-7 text-center lg:text-left">
+                <!-- Comic Issue Tag -->
+                <div class="inline-flex items-center gap-2 bg-panel border-2 border-gold px-3.5 py-1.5 shadow-[4px_4px_0_#000] -rotate-1 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-neonRed animate-pulse"></span>
+                    <span class="font-mono text-xs font-bold tracking-widest text-gold uppercase">ISSUE #12 • 12 YEARS IN ORACLE</span>
+                </div>
+
+                <h1 class="font-display text-4xl sm:text-5xl md:text-6xl leading-[1.06] tracking-tight text-offWhite mb-6">
+                    Bridging Legacy Systems with
+                    <span class="relative inline-block text-gold glow-gold mt-1">
+                        Modern Cloud Architecture.
+                    </span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                    Senior System Architect &amp; Oracle Developer (<span class="text-gold font-semibold">12 yrs</span>). Taming legacy Oracle 6i monoliths and forging modern <span class="text-white font-semibold">Oracle APEX, PL/SQL, Docker &amp; OCI</span> cloud empires.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-9">
+                    <a href="#projects" class="comic-btn-gold w-full sm:w-auto font-display text-sm sm:text-base uppercase tracking-wider px-8 py-4 text-center">
+                        <i class="fas fa-bolt mr-2"></i> Explore Quests
+                    </a>
+                    <a href="mailto:nelopilapil120192@gmail.com" class="comic-btn-red w-full sm:w-auto font-display text-sm sm:text-base uppercase tracking-wider px-8 py-4 text-center">
+                        <i class="fas fa-paper-plane mr-2"></i> Hire / Contact
+                    </a>
+                </div>
+
+                <!-- Compact Status Badges -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 font-mono text-[11px] font-bold uppercase tracking-wider">
+                    <span class="px-3 py-1.5 bg-panel border-2 border-ink text-slate-200 shadow-[3px_3px_0_#000]">
+                        <i class="fas fa-globe text-gold mr-1.5"></i> REMOTE • PH
+                    </span>
+                    <span class="px-3 py-1.5 bg-panel border-2 border-ink text-slate-200 shadow-[3px_3px_0_#000]">
+                        <i class="fas fa-shield-halved text-neonRed mr-1.5"></i> ONE-MAN ARCHITECT
+                    </span>
+                    <span class="px-3 py-1.5 bg-panel border-2 border-ink text-gold shadow-[3px_3px_0_#000]">
+                        ORACLE 6i → 24.2
+                    </span>
                 </div>
             </div>
-        </section>
 
-        <section id="skills" class="mb-24 scroll-mt-24">
-            <h3 class="text-sky-400 text-sm font-mono tracking-widest uppercase mb-6 flex items-center gap-2">
-                <i class="fas fa-tools"></i> Technical Arsenal
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700 hover:border-sky-500/30 transition-all">
-                    <h4 class="text-white font-bold text-sm mb-4 flex items-center gap-2">
-                        <i class="fas fa-database text-sky-400"></i> Oracle Ecosystem
-                    </h4>
-                    <div class="flex flex-wrap gap-2 text-[10px] font-medium uppercase tracking-wider">
-                        <span class="px-2 py-1 bg-slate-900 text-sky-300 rounded border border-slate-600">Oracle APEX</span>
-                        <span class="px-2 py-1 bg-slate-900 text-sky-300 rounded border border-slate-600">Forms & Reports</span>
-                        <span class="px-2 py-1 bg-slate-900 text-yellow-500 rounded border border-slate-600">PL/SQL (Expert)</span>
-                        <span class="px-2 py-1 bg-slate-900 text-sky-300 rounded border border-slate-600">ORDS</span>
+            <!-- Right Column: Framed Neo-Comic Cartoon Avatar Panel -->
+            <div class="lg:col-span-5 flex flex-col items-center relative">
+                <!-- Dynamic Speech Bubble -->
+                <div class="relative mb-5 max-w-xs sm:max-w-sm w-full self-center lg:self-start lg:-ml-4 z-20">
+                    <div id="avatar-speech" class="speech-bubble relative bg-offWhite text-obsidian border-[3px] border-black px-4 py-3 shadow-[5px_5px_0_#fbbf24] font-semibold text-sm leading-snug -rotate-1 transition-transform duration-200">
+                        "12 years of taming legacy dragons &amp; building modern APEX empires."
                     </div>
                 </div>
 
-                <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700 hover:border-sky-500/30 transition-all">
-                    <h4 class="text-white font-bold text-sm mb-4 flex items-center gap-2">
-                        <i class="fas fa-server text-sky-400"></i> Database Management
-                    </h4>
-                    <div class="flex flex-wrap gap-2 text-[10px] font-medium uppercase tracking-wider">
-                        <span class="px-2 py-1 bg-slate-900 text-sky-400 rounded border border-sky-500/50 font-bold">Oracle (10g/12c/19c)</span>
-                        <span class="px-2 py-1 bg-slate-900 text-slate-300 rounded border border-slate-600">MySQL</span>
-                        <span class="px-2 py-1 bg-slate-900 text-slate-300 rounded border border-slate-600">MSSQL</span>
-                        <span class="px-2 py-1 bg-slate-900 text-slate-300 rounded border border-slate-600">AWS RDS</span>
-                    </div>
-                </div>
+                <!-- Clickable Comic Avatar Frame -->
+                <button id="avatar-trigger" type="button" aria-label="Click avatar for senior developer quote" class="group relative w-full max-w-[350px] aspect-[4/4.2] bg-panel border-[4px] border-gold shadow-[10px_10px_0_#000,13px_13px_0_rgba(255,46,76,0.45)] overflow-hidden focus:outline-none cursor-pointer transition-transform hover:-translate-y-1">
+                    <!-- Sunburst + Halftone Graphic Backdrop -->
+                    <div class="absolute inset-0 bg-[#141422]"></div>
+                    <svg class="absolute inset-0 w-full h-full opacity-35" viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice">
+                        <g transform="translate(200,220)">
+                            <path d="M0,0 L-40,-260 L40,-260 Z" fill="#fbbf24" opacity="0.22"/>
+                            <path d="M0,0 L120,-240 L190,-180 Z" fill="#ff2e4c" opacity="0.2"/>
+                            <path d="M0,0 L240,-90 L250,0 Z" fill="#fbbf24" opacity="0.18"/>
+                            <path d="M0,0 L230,110 L170,190 Z" fill="#ff2e4c" opacity="0.16"/>
+                            <path d="M0,0 L80,240 L-10,250 Z" fill="#fbbf24" opacity="0.18"/>
+                            <path d="M0,0 L-140,220 L-210,140 Z" fill="#ff2e4c" opacity="0.16"/>
+                            <path d="M0,0 L-250,40 L-240,-50 Z" fill="#fbbf24" opacity="0.18"/>
+                            <path d="M0,0 L-190,-180 L-110,-240 Z" fill="#ff2e4c" opacity="0.2"/>
+                        </g>
+                    </svg>
+                    <div class="absolute inset-0 halftone-bg opacity-60"></div>
 
-                <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700 hover:border-sky-500/30 transition-all">
-                    <h4 class="text-white font-bold text-sm mb-4 flex items-center gap-2">
-                        <i class="fas fa-server text-sky-400"></i> DevOps & Cloud
-                    </h4>
-                    <div class="flex flex-wrap gap-2 text-[10px] font-medium uppercase tracking-wider">
-                        <span class="px-2 py-1 bg-slate-900 text-sky-300 rounded border border-sky-900">Docker</span>
-                        <span class="px-2 py-1 bg-slate-900 text-sky-300 rounded border border-sky-900">OCI</span>
-                        <span class="px-2 py-1 bg-slate-900 text-slate-300 rounded border border-slate-600">CI/CD</span>
-                        <span class="px-2 py-1 bg-slate-900 text-slate-300 rounded border border-slate-600">Git</span>
-                    </div>
-                </div>
+                    <!-- Subtle Orbiting Tech Micro-Badges -->
+                    <span class="absolute top-4 left-4 px-2 py-0.5 bg-obsidian border-2 border-gold text-gold font-mono text-[10px] font-bold shadow-[2px_2px_0_#000] -rotate-6 z-20">
+                        APEX 24.2
+                    </span>
+                    <span class="absolute top-12 right-4 px-2 py-0.5 bg-obsidian border-2 border-neonRed text-neonRed font-mono text-[10px] font-bold shadow-[2px_2px_0_#000] rotate-6 z-20">
+                        PL/SQL
+                    </span>
+                    <span class="absolute bottom-14 left-4 px-2 py-0.5 bg-obsidian border-2 border-sky-400 text-sky-300 font-mono text-[10px] font-bold shadow-[2px_2px_0_#000] rotate-3 z-20">
+                        DOCKER
+                    </span>
+                    <span class="absolute bottom-20 right-4 px-2 py-0.5 bg-obsidian border-2 border-gold text-offWhite font-mono text-[10px] font-bold shadow-[2px_2px_0_#000] -rotate-3 z-20">
+                        OCI
+                    </span>
 
-                <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700 hover:border-sky-500/30 transition-all">
-                    <h4 class="text-white font-bold text-sm mb-4 flex items-center gap-2">
-                        <i class="fas fa-code text-sky-400"></i> Software Dev & Architecture
-                    </h4>
-                    <div class="flex flex-wrap gap-2 text-[10px] font-medium uppercase tracking-wider">
-                        <span class="px-2 py-1 bg-slate-900 text-slate-300 rounded border border-slate-600">Java / C#</span>
-                        <span class="px-2 py-1 bg-slate-900 text-slate-300 rounded border border-slate-600">AngularJS</span>
-                        <span class="px-2 py-1 bg-slate-900 text-slate-300 rounded border border-slate-600">System Flow / DFD</span>
-                        <span class="px-2 py-1 bg-slate-900 text-slate-300 rounded border border-slate-600">Agile (Jira)</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+                    <!-- CUSTOM INLINE SVG CEL-SHADED CARTOON AVATAR -->
+                    <svg class="relative z-10 w-full h-full float-slow" viewBox="0 0 360 390" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cel-shaded cartoon avatar of Nelo Pilapil holding a glowing golden database cylinder">
+                        <defs>
+                            <linearGradient id="dbGold" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#fde047"/>
+                                <stop offset="55%" stop-color="#fbbf24"/>
+                                <stop offset="100%" stop-color="#d97706"/>
+                            </linearGradient>
+                            <linearGradient id="hoodieDark" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#222233"/>
+                                <stop offset="100%" stop-color="#0f0f18"/>
+                            </linearGradient>
+                            <filter id="goldGlow" x="-30%" y="-30%" width="160%" height="160%">
+                                <feGaussianBlur stdDeviation="6" result="blur"/>
+                                <feMerge>
+                                    <feMergeNode in="blur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
 
-     <section id="" class="py-24 max-w-5xl mx-auto px-6">
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="p-8 bg-slate-800/30 rounded-2xl border border-slate-800 hover:-translate-y-2 transition-transform duration-300">
-                <i class="fas fa-history text-3xl text-sky-400 mb-4 block"></i>
-                <h4 class="font-bold text-xl mb-4 text-white">Legacy Specialist</h4>
-                <p class="text-sm text-slate-400 leading-relaxed">11 years of deep-diving into complex Oracle environments. I don't just fix bugs; I rebuild foundations for the modern web.</p>
-            </div>
-            <div class="p-8 bg-slate-800/30 rounded-2xl border border-slate-800 hover:-translate-y-2 transition-transform duration-300">
-                <i class="fab fa-docker text-3xl text-sky-400 mb-4 block"></i>
-                <h4 class="font-bold text-xl mb-4 text-white">Cloud & DevOps</h4>
-                <p class="text-sm text-slate-400 leading-relaxed">Architecting containerized solutions using Docker to bridge the gap between local development and powerful cloud infrastructure.</p>
-            </div>
-            <div class="p-8 bg-slate-800/30 rounded-2xl border border-slate-800 hover:-translate-y-2 transition-transform duration-300">
-                <i class="fas fa-shield-alt text-3xl text-sky-400 mb-4 block"></i>
-                <h4 class="font-bold text-xl mb-4 text-white">Security First</h4>
-                <p class="text-sm text-slate-400 leading-relaxed">Prioritizing Data Privacy and Security through Audit Logging, IP Whitelisting, and Enterprise Authentication protocols.</p>
+                        <!-- Aura behind head -->
+                        <circle cx="180" cy="145" r="78" fill="#fbbf24" opacity="0.12"/>
+                        <circle cx="180" cy="145" r="64" stroke="#fbbf24" stroke-width="2" stroke-dasharray="8 8" opacity="0.4"/>
+
+                        <!-- Shoulders / Dark Tech Hoodie -->
+                        <path d="M58 390 L76 286 C86 248 118 228 180 228 C242 228 274 248 284 286 L302 390 Z" fill="url(#hoodieDark)" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
+                        <!-- Hoodie shoulder gold piping -->
+                        <path d="M78 288 C94 260 116 248 136 242" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M282 288 C266 260 244 248 224 242" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+                        <!-- Hoodie Hood Fold -->
+                        <path d="M118 236 C132 256 155 268 180 268 C205 268 228 256 242 236 C228 222 198 214 180 214 C162 214 132 222 118 236 Z" fill="#181826" stroke="#000000" stroke-width="4"/>
+                        <!-- Center Zipper & Gold Trim -->
+                        <line x1="180" y1="268" x2="180" y2="390" stroke="#fbbf24" stroke-width="4"/>
+                        <rect x="176" y="274" width="8" height="14" rx="2" fill="#fbbf24" stroke="#000000" stroke-width="2"/>
+                        <!-- Chest Red Neon Emblem -->
+                        <polygon points="222,286 236,280 242,294 228,300" fill="#ff2e4c" stroke="#000000" stroke-width="2.5"/>
+                        <circle cx="232" cy="290" r="2.5" fill="#f8fafc"/>
+
+                        <!-- Neck -->
+                        <path d="M158 194 L158 238 C170 248 190 248 202 238 L202 194 Z" fill="#d99f77" stroke="#000000" stroke-width="4.5"/>
+                        <!-- Neck Shadow -->
+                        <path d="M158 198 C168 214 192 214 202 198 L202 210 C190 222 170 222 158 210 Z" fill="#b57a54"/>
+
+                        <!-- Ears -->
+                        <ellipse cx="118" cy="148" rx="11" ry="16" fill="#d99f77" stroke="#000000" stroke-width="4"/>
+                        <ellipse cx="242" cy="148" rx="11" ry="16" fill="#d99f77" stroke="#000000" stroke-width="4"/>
+
+                        <!-- Face Shape -->
+                        <path d="M122 128 C122 86 146 68 180 68 C214 68 238 86 238 128 C238 174 212 208 180 210 C148 208 122 174 122 128 Z" fill="#e5af87" stroke="#000000" stroke-width="4.5"/>
+                        <!-- Cel-Shaded Side Shadow on Face -->
+                        <path d="M124 134 C126 172 148 204 178 208 C156 198 140 168 138 126 C130 128 126 130 124 134 Z" fill="#ca8f67" opacity="0.7"/>
+
+                        <!-- Styled Dark Hair -->
+                        <path d="M118 130 C112 96 126 60 158 50 C178 44 206 46 226 60 C244 72 248 100 242 132 C236 110 226 92 208 86 C192 80 176 88 156 90 C140 92 128 108 118 130 Z" fill="#12121a" stroke="#000000" stroke-width="4.5" stroke-linejoin="round"/>
+                        <!-- Hair Highlight Streak (cool comic sheen) -->
+                        <path d="M150 66 C168 58 192 58 208 66" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M142 78 C156 72 172 70 184 74" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+
+                        <!-- Confident Eyebrows -->
+                        <path d="M140 120 L168 117" stroke="#000000" stroke-width="4.5" stroke-linecap="round"/>
+                        <path d="M192 117 L220 121" stroke="#000000" stroke-width="4.5" stroke-linecap="round"/>
+
+                        <!-- Stylish Dark Glasses -->
+                        <rect x="132" y="127" width="41" height="24" rx="5" fill="#09090d" stroke="#fbbf24" stroke-width="3.5"/>
+                        <rect x="187" y="127" width="41" height="24" rx="5" fill="#09090d" stroke="#fbbf24" stroke-width="3.5"/>
+                        <line x1="173" y1="136" x2="187" y2="136" stroke="#fbbf24" stroke-width="3.5"/>
+                        <!-- Glasses Neon Glint -->
+                        <line x1="140" y1="144" x2="152" y2="131" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+                        <line x1="195" y1="144" x2="207" y2="131" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+
+                        <!-- Nose -->
+                        <path d="M180 151 L176 168 L184 168" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+                        <!-- Confident Senior-Dev Smirk -->
+                        <path d="M164 181 C174 187 188 186 198 178" stroke="#000000" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M165 181 C174 186 186 185 196 179" stroke="#f8fafc" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+
+                        <!-- Left Arm holding Floating Golden Database Cylinder -->
+                        <path d="M254 276 C272 288 286 312 276 336 C268 352 246 352 232 342" fill="#181826" stroke="#000000" stroke-width="4.5" stroke-linecap="round"/>
+
+                        <!-- Stylized Glowing Golden Database Cylinder ("SQL Core") -->
+                        <g transform="translate(216, 260)" filter="url(#goldGlow)">
+                            <!-- Cylinder Body -->
+                            <path d="M0 16 L0 56 C0 65 20 72 44 72 C68 72 88 65 88 56 L88 16 Z" fill="url(#dbGold)" stroke="#000000" stroke-width="3.5"/>
+                            <!-- Mid Rings -->
+                            <path d="M0 30 C0 39 20 46 44 46 C68 46 88 39 88 30" stroke="#000000" stroke-width="3" fill="none"/>
+                            <path d="M0 44 C0 53 20 60 44 60 C68 60 88 53 88 44" stroke="#000000" stroke-width="3" fill="none"/>
+                            <!-- Top Cap -->
+                            <ellipse cx="44" cy="16" rx="44" ry="14" fill="#fef08a" stroke="#000000" stroke-width="3.5"/>
+                            <ellipse cx="44" cy="16" rx="26" ry="7" fill="none" stroke="#d97706" stroke-width="2"/>
+                            <!-- Tiny Red Power LED -->
+                            <circle cx="72" cy="36" r="3" fill="#ff2e4c"/>
+                            <circle cx="72" cy="50" r="3" fill="#22c55e"/>
+                        </g>
+
+                        <!-- Right Hand resting in front -->
+                        <circle cx="242" cy="340" r="14" fill="#e5af87" stroke="#000000" stroke-width="3.5"/>
+                        <!-- Subtle Left-hand SQL Badge Blade glow -->
+                        <g transform="translate(46, 270) rotate(-14)">
+                            <rect x="0" y="0" width="76" height="28" rx="4" fill="#09090d" stroke="#ff2e4c" stroke-width="3"/>
+                            <text x="38" y="18" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-weight="bold" font-size="11">SQL &gt;_</text>
+                        </g>
+                    </svg>
+
+                    <!-- Comic Action Burst Overlay (Triggered on Click) -->
+                    <div id="avatar-burst" class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 opacity-0">
+                        <span id="burst-text" class="stamp-tag inline-block px-5 py-2 bg-neonRed text-offWhite text-3xl border-[4px] border-black shadow-[6px_6px_0_#fbbf24] whitespace-nowrap">
+                            COMMIT;
+                        </span>
+                    </div>
+
+                    <!-- Subtle Click Hint Pill -->
+                    <span class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 px-3 py-1 bg-obsidian/90 border border-gold/70 font-mono text-[10px] font-bold tracking-widest text-gold uppercase shadow-[2px_2px_0_#000] group-hover:bg-gold group-hover:text-obsidian transition-colors">
+                        <i class="fas fa-hand-pointer mr-1"></i> CLICK AVATAR
+                    </span>
+                </button>
             </div>
         </div>
-    </section>
+    </header>
 
-    </main>
+    <main class="max-w-6xl mx-auto px-5">
 
-    <section id="projects" class="py-24 bg-slate-900/50 border-t border-b border-slate-800 scroll-mt-20">
-        <div class="max-w-6xl mx-auto px-6">
-            <h2 class="text-3xl font-bold mb-12 border-b border-slate-800 pb-4 flex items-center gap-3">
-                <i class="fas fa-laptop-code text-sky-400"></i> Featured Work
-            </h2>
-            
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <div class="space-y-6">
-                    <h3 class="text-4xl font-bold text-sky-400 leading-tight">Institutional HR Information System (HURIS)</h3>
-                    <p class="text-slate-400 text-lg">
-                        Led the end-to-end modernization of a legacy Oracle 6i environment into a high-performance, containerized Oracle APEX ecosystem.
+        <!-- =========================================================
+             3. ABOUT / EXECUTIVE SUMMARY (#about)
+        ========================================================= -->
+        <section id="about" class="py-16 md:py-24 scroll-mt-20">
+            <div class="flex items-center gap-3 mb-8">
+                <span class="stamp-tag bg-gold text-obsidian text-lg px-3 py-0.5 border-2 border-black shadow-[3px_3px_0_#000] -rotate-2">
+                    ORIGIN FILE
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl text-offWhite uppercase tracking-tight">
+                    Executive Summary
+                </h2>
+                <div class="h-[3px] flex-1 bg-gradient-to-r from-gold/60 to-transparent hidden sm:block"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Left Dossier Story -->
+                <div class="lg:col-span-8 comic-panel-gold p-7 sm:p-9 relative overflow-hidden">
+                    <i class="fas fa-quote-left absolute top-4 right-5 text-gold/10 text-7xl pointer-events-none"></i>
+                    <div class="relative z-10 space-y-5 text-slate-200 leading-relaxed text-base sm:text-lg">
+                        <p>
+                            With <span class="text-gold font-bold">12 years of deep technical expertise</span> in the Oracle ecosystem, I specialize in transforming complex legacy infrastructures into scalable, cloud-ready enterprise systems. As a <span class="text-white font-bold">Senior System Architect</span>, I thrive at the intersection of rock-solid database integrity and modern web engineering.
+                        </p>
+                        <p class="text-slate-300 text-base">
+                            Currently leading the end-to-end modernization of enterprise systems at <span class="text-gold font-semibold">Ateneo de Manila University (ADMU)</span>. Operating as a <span class="text-neonRed font-semibold">one-man development team</span>, I am architecting the migration of legacy Oracle 6i environments into a streamlined <span class="text-white font-semibold">Oracle APEX 24.2 &amp; OCI</span> ecosystem—containerized with Docker for clean, repeatable deployments.
+                        </p>
+                        <p class="text-slate-400 text-sm sm:text-base">
+                            Prior to ADMU, I led complex data migrations, reconciliation pipelines, and Oracle database optimization in high-stakes insurance core environments—building a reputation for calm execution, clean documentation, and systems engineered to last.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Character Stats HUD (NO fake percentage bars) -->
+                <div class="lg:col-span-4 comic-card p-6 bg-panelLight flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between border-b-2 border-ink pb-3 mb-5">
+                            <span class="font-mono text-xs font-bold tracking-widest text-neonRed uppercase">
+                                <i class="fas fa-terminal mr-1.5"></i> CHARACTER STATS
+                            </span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-green-400 shadow-[0_0_8px_#4ade80]"></span>
+                        </div>
+                        <dl class="space-y-3.5 font-mono text-xs">
+                            <div class="flex justify-between gap-3 border-b border-ink/80 pb-2.5">
+                                <dt class="text-slate-400 uppercase">CLASS</dt>
+                                <dd class="text-offWhite font-bold text-right">Senior System Architect</dd>
+                            </div>
+                            <div class="flex justify-between gap-3 border-b border-ink/80 pb-2.5">
+                                <dt class="text-slate-400 uppercase">EXPERIENCE</dt>
+                                <dd class="text-gold font-bold text-right">12 Years</dd>
+                            </div>
+                            <div class="flex justify-between gap-3 border-b border-ink/80 pb-2.5">
+                                <dt class="text-slate-400 uppercase">SPECIALTY</dt>
+                                <dd class="text-offWhite font-bold text-right">Legacy → APEX</dd>
+                            </div>
+                            <div class="flex justify-between gap-3 border-b border-ink/80 pb-2.5">
+                                <dt class="text-slate-400 uppercase">MODE</dt>
+                                <dd class="text-neonRed font-bold text-right">One-Man Full-Stack</dd>
+                            </div>
+                            <div class="flex justify-between gap-3">
+                                <dt class="text-slate-400 uppercase">BASE</dt>
+                                <dd class="text-sky-300 font-bold text-right">Philippines (Remote)</dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <div class="mt-6 pt-4 border-t-2 border-ink flex items-center justify-between">
+                        <span class="font-mono text-[10px] text-slate-400 uppercase">STATUS</span>
+                        <span class="stamp-tag text-sm px-2.5 py-0.5 bg-green-500/20 text-green-300 border border-green-400">
+                            OPEN FOR QUESTS
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. INTERACTIVE CAREER QUEST MAP (#quest-map)
+        ========================================================= -->
+        <section id="quest-map" class="py-16 md:py-24 scroll-mt-20">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="stamp-tag bg-neonRed text-offWhite text-lg px-3 py-0.5 border-2 border-black shadow-[3px_3px_0_#000] rotate-1">
+                    WORLD MAP
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl text-offWhite uppercase tracking-tight">
+                    Career Quest Map
+                </h2>
+                <div class="h-[3px] flex-1 bg-gradient-to-r from-neonRed/60 to-transparent hidden sm:block"></div>
+            </div>
+            <p class="text-slate-400 text-sm mb-10 font-mono">
+                <i class="fas fa-crosshairs text-gold mr-1.5"></i> Select any stage node to inspect the mission dossier.
+            </p>
+
+            <!-- Clickable Stage Nodes -->
+            <div class="relative mb-8">
+                <!-- Desktop Connecting Neon Dashed Line -->
+                <div class="hidden md:block absolute top-1/2 left-[10%] right-[10%] h-1 -translate-y-1/2 neon-dash-line z-0 opacity-70"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
+                    <!-- Stage 01 -->
+                    <button type="button" data-stage="0" class="quest-node comic-card p-5 text-left focus:outline-none cursor-pointer">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="stamp-tag text-base px-2.5 py-0.5 bg-obsidian border border-slate-500 text-slate-300">
+                                STAGE 01
+                            </span>
+                            <i class="fas fa-compass text-slate-400 text-lg"></i>
+                        </div>
+                        <h3 class="font-display text-lg text-offWhite uppercase mb-1">Foundations</h3>
+                        <p class="font-mono text-[11px] text-slate-400">Early Enterprise Chapters</p>
+                    </button>
+
+                    <!-- Stage 02 -->
+                    <button type="button" data-stage="1" class="quest-node comic-card p-5 text-left focus:outline-none cursor-pointer">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="stamp-tag text-base px-2.5 py-0.5 bg-obsidian border border-neonRed text-neonRed">
+                                STAGE 02
+                            </span>
+                            <i class="fas fa-database text-neonRed text-lg"></i>
+                        </div>
+                        <h3 class="font-display text-lg text-offWhite uppercase mb-1">Data Migration Arc</h3>
+                        <p class="font-mono text-[11px] text-slate-400">Allianz PNB Life PH • Apr 2022 – May 2025</p>
+                    </button>
+
+                    <!-- Stage 03 (Default Active) -->
+                    <button type="button" data-stage="2" class="quest-node node-active comic-card p-5 text-left focus:outline-none cursor-pointer">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="stamp-tag text-base px-2.5 py-0.5 bg-gold border border-black text-obsidian">
+                                STAGE 03 • CURRENT
+                            </span>
+                            <i class="fas fa-crown text-gold text-lg"></i>
+                        </div>
+                        <h3 class="font-display text-lg text-gold uppercase mb-1">Modernization Quest</h3>
+                        <p class="font-mono text-[11px] text-slate-300">Ateneo de Manila • 2025 – Present</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Attached Comic Dossier Card -->
+            <div id="quest-dossier" class="comic-panel-gold p-7 sm:p-8 halftone-bg relative transition-all duration-300">
+                <div class="flex flex-col md:flex-row md:items-start justify-between gap-6">
+                    <div class="space-y-4 flex-1">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span id="dossier-stage-badge" class="stamp-tag text-lg px-3 py-0.5 bg-gold text-obsidian border-2 border-black shadow-[3px_3px_0_#000]">
+                                STAGE 03
+                            </span>
+                            <span id="dossier-timeline" class="font-mono text-xs text-slate-300 bg-obsidian px-2.5 py-1 border border-ink">
+                                2025 – Present
+                            </span>
+                            <span id="dossier-boss" class="stamp-tag text-sm px-2.5 py-0.5 bg-neonRed/20 border border-neonRed text-neonRed -rotate-1">
+                                BOSS: ORACLE 6i LEGACY MONOLITH
+                            </span>
+                        </div>
+
+                        <div>
+                            <h3 id="dossier-company" class="font-display text-2xl sm:text-3xl text-offWhite mb-1">
+                                Ateneo de Manila University (ADMU)
+                            </h3>
+                            <p id="dossier-role" class="font-mono text-sm text-gold font-semibold">
+                                Independent Consultant — Senior Oracle Developer &amp; System Architect
+                            </p>
+                        </div>
+
+                        <p id="dossier-brief" class="text-slate-200 leading-relaxed text-sm sm:text-base max-w-3xl">
+                            Operating as a one-man development team architecting the HURIS HRIS platform in Oracle APEX 24.2 while executing deep technical discovery, dependency mapping, and stakeholder-approved documentation for legacy Oracle 6i systems (HUIRIS, AIFIS, and AISIS).
+                        </p>
+                    </div>
+
+                    <div class="md:w-72 shrink-0 bg-obsidian/90 border-2 border-ink p-4 shadow-[4px_4px_0_#000]">
+                        <h4 class="font-mono text-[11px] font-bold text-gold uppercase tracking-widest mb-3 border-b border-ink pb-2">
+                            <i class="fas fa-toolbox mr-1.5"></i> TECH EQUIPPED
+                        </h4>
+                        <div id="dossier-tech" class="flex flex-wrap gap-2">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. RPG INVENTORY TECH STACK (#skills)
+        ========================================================= -->
+        <section id="skills" class="py-16 md:py-24 scroll-mt-20">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="stamp-tag bg-gold text-obsidian text-lg px-3 py-0.5 border-2 border-black shadow-[3px_3px_0_#000] -rotate-1">
+                            RPG INVENTORY
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-3xl text-offWhite uppercase tracking-tight">
+                            Technical Arsenal
+                        </h2>
+                    </div>
+                    <p class="text-slate-400 text-sm font-mono">Filter equipped gear by class category.</p>
+                </div>
+            </div>
+
+            <!-- Interactive Arcade Filter Tabs -->
+            <div class="flex flex-wrap gap-2.5 mb-8" role="tablist" aria-label="Tech stack categories">
+                <button type="button" data-filter="all" class="inv-tab comic-btn bg-gold text-obsidian font-mono text-xs font-bold uppercase px-4 py-2.5">
+                    ALL GEAR
+                </button>
+                <button type="button" data-filter="oracle" class="inv-tab comic-btn bg-panel text-slate-200 font-mono text-xs font-bold uppercase px-4 py-2.5 hover:text-gold">
+                    ORACLE
+                </button>
+                <button type="button" data-filter="database" class="inv-tab comic-btn bg-panel text-slate-200 font-mono text-xs font-bold uppercase px-4 py-2.5 hover:text-gold">
+                    DATABASE
+                </button>
+                <button type="button" data-filter="cloud" class="inv-tab comic-btn bg-panel text-slate-200 font-mono text-xs font-bold uppercase px-4 py-2.5 hover:text-gold">
+                    CLOUD &amp; DEVOPS
+                </button>
+                <button type="button" data-filter="fullstack" class="inv-tab comic-btn bg-panel text-slate-200 font-mono text-xs font-bold uppercase px-4 py-2.5 hover:text-gold">
+                    FULL-STACK
+                </button>
+            </div>
+
+            <!-- Inventory Grid -->
+            <div id="inventory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-16">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- 3 Core Class Perks Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="comic-card p-7">
+                    <div class="w-12 h-12 bg-gold/15 border-2 border-gold flex items-center justify-center mb-5 shadow-[3px_3px_0_#000]">
+                        <i class="fas fa-history text-gold text-xl"></i>
+                    </div>
+                    <h4 class="font-display text-xl text-offWhite mb-3">Legacy Specialist</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        12 years deep-diving into complex Oracle environments. I don't just patch bugs; I untangle legacy foundations and rebuild them for the modern web.
                     </p>
-                    <ul class="space-y-4 text-sm text-slate-300 mt-6">
-                        <li class="flex items-start gap-3"><span class="text-xl">⚡</span> <div><strong class="text-white block">Full-Stack Architecture:</strong> One-man team execution from DB design to UI integration.</div></li>
-                        <li class="flex items-start gap-3"><span class="text-xl">🛡️</span> <div><strong class="text-white block">Security:</strong> Implemented OIDC (Google Auth) and Role-Based Access Control (RBAC).</div></li>
-                        <li class="flex items-start gap-3"><span class="text-xl">🚀</span> <div><strong class="text-white block">Infrastructure:</strong> Local development using Docker & ORDS with seamless cloud-ready OCI deployment.</div></li>
+                </div>
+
+                <div class="comic-card p-7">
+                    <div class="w-12 h-12 bg-sky-500/15 border-2 border-sky-400 flex items-center justify-center mb-5 shadow-[3px_3px_0_#000]">
+                        <i class="fab fa-docker text-sky-400 text-2xl"></i>
+                    </div>
+                    <h4 class="font-display text-xl text-offWhite mb-3">Cloud &amp; DevOps</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Architecting containerized solutions with Docker and ORDS to bridge the gap between local development and scalable Oracle Cloud (OCI) infrastructure.
+                    </p>
+                </div>
+
+                <div class="comic-card comic-card-red p-7">
+                    <div class="w-12 h-12 bg-neonRed/15 border-2 border-neonRed flex items-center justify-center mb-5 shadow-[3px_3px_0_#000]">
+                        <i class="fas fa-shield-alt text-neonRed text-xl"></i>
+                    </div>
+                    <h4 class="font-display text-xl text-offWhite mb-3">Security First</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Enforcing data privacy via passwordless Google Workspace SSO/OIDC, database-driven RBAC, tamper-evident JSON audit logging (<code class="text-gold text-xs font-mono">AUDIT_TRAIL_MASTER</code>), and IP Whitelisting.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             6. FEATURED BOSS RAID (#projects) — HURIS
+        ========================================================= -->
+        <section id="projects" class="py-16 md:py-24 scroll-mt-20">
+            <div class="flex items-center gap-3 mb-8">
+                <span class="stamp-tag bg-neonRed text-offWhite text-lg px-3 py-0.5 border-2 border-black shadow-[3px_3px_0_#000] -rotate-2">
+                    BOSS RAID
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl text-offWhite uppercase tracking-tight">
+                    Featured Work
+                </h2>
+                <div class="h-[3px] flex-1 bg-gradient-to-r from-neonRed/60 to-transparent hidden sm:block"></div>
+            </div>
+
+            <div class="comic-panel-gold p-6 sm:p-10 halftone-bg relative">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <!-- Left Column: Project Details -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <span class="inline-block font-mono text-xs font-bold uppercase tracking-widest bg-gold text-obsidian px-3 py-1 border-2 border-black shadow-[3px_3px_0_#000]">
+                            <i class="fas fa-trophy mr-1.5"></i> FLAGSHIP BUILD
+                        </span>
+                        <h3 class="font-display text-3xl sm:text-4xl text-offWhite leading-tight">
+                            Institutional HR Information System (<span class="text-gold">HURIS</span>)
+                        </h3>
+                        <p class="text-slate-300 text-base leading-relaxed">
+                            End-to-end modernization of a legacy Oracle 6i environment into a high-performance, containerized <span class="text-white font-semibold">Oracle APEX 24.2</span> ecosystem engineered for Ateneo de Manila University.
+                        </p>
+
+                        <ul class="space-y-4 text-sm text-slate-300">
+                            <li class="flex items-start gap-3 bg-obsidian/70 border-2 border-ink p-3.5">
+                                <span class="text-gold text-lg mt-0.5"><i class="fas fa-bolt"></i></span>
+                                <div>
+                                    <strong class="text-white block mb-0.5">Full-Stack Architecture</strong>
+                                    One-man team execution from schema design, dynamic metadata lookup (<code class="font-mono text-xs text-gold">SYS_VARIABLES</code>), and module workflows (Employee Records, Action Notices, Leave Ledgers, Payroll) to UI integration.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3 bg-obsidian/70 border-2 border-ink p-3.5">
+                                <span class="text-neonRed text-lg mt-0.5"><i class="fas fa-shield-halved"></i></span>
+                                <div>
+                                    <strong class="text-white block mb-0.5">Security &amp; Auditing</strong>
+                                    Passwordless Google Workspace SSO (OIDC), database-driven RBAC, and tamper-evident JSON-logging audit triggers (<code class="font-mono text-xs text-neonRed">AUDIT_TRAIL_MASTER</code>).
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3 bg-obsidian/70 border-2 border-ink p-3.5">
+                                <span class="text-sky-400 text-lg mt-0.5"><i class="fab fa-docker"></i></span>
+                                <div>
+                                    <strong class="text-white block mb-0.5">Infrastructure</strong>
+                                    Local Docker &amp; ORDS containers engineered for clean, predictable cloud-ready OCI deployment.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Right Column: INTERACTIVE NEO-COMIC ARCHITECTURE BLUEPRINT -->
+                    <div class="lg:col-span-6">
+                        <div class="bg-obsidian border-[3px] border-ink p-5 sm:p-6 shadow-[7px_7px_0_#000]">
+                            <div class="flex items-center justify-between border-b-2 border-ink pb-3 mb-5">
+                                <span class="font-mono text-[11px] font-bold text-gold uppercase tracking-widest">
+                                    <i class="fas fa-diagram-project mr-1.5"></i> INTERACTIVE BLUEPRINT
+                                </span>
+                                <span class="font-mono text-[10px] text-green-400">
+                                    <span class="inline-block w-2 h-2 rounded-full bg-green-400 mr-1 animate-pulse"></span> TAP NODE
+                                </span>
+                            </div>
+
+                            <!-- 4 Clickable Layer Nodes -->
+                            <div class="grid grid-cols-2 gap-3 sm:gap-4 mb-5 relative">
+                                <button type="button" data-arch="0" class="arch-node border-2 border-gold bg-panelLight p-3.5 text-left transition-all cursor-pointer shadow-[3px_3px_0_#000]">
+                                    <span class="font-mono text-[10px] text-gold font-bold block mb-1">01. ACCESS</span>
+                                    <div class="flex items-center gap-2 text-offWhite font-bold text-xs sm:text-sm">
+                                        <i class="fas fa-users text-gold"></i> Users &amp; Google SSO
+                                    </div>
+                                </button>
+
+                                <button type="button" data-arch="1" class="arch-node border-2 border-ink bg-panel p-3.5 text-left transition-all cursor-pointer shadow-[3px_3px_0_#000] hover:border-gold">
+                                    <span class="font-mono text-[10px] text-sky-400 font-bold block mb-1">02. APP LAYER</span>
+                                    <div class="flex items-center gap-2 text-offWhite font-bold text-xs sm:text-sm">
+                                        <i class="fab fa-docker text-sky-400"></i> APEX 24.2 (Docker)
+                                    </div>
+                                </button>
+
+                                <button type="button" data-arch="2" class="arch-node border-2 border-ink bg-panel p-3.5 text-left transition-all cursor-pointer shadow-[3px_3px_0_#000] hover:border-gold">
+                                    <span class="font-mono text-[10px] text-neonRed font-bold block mb-1">03. GATEWAY</span>
+                                    <div class="flex items-center gap-2 text-offWhite font-bold text-xs sm:text-sm">
+                                        <i class="fas fa-network-wired text-neonRed"></i> ORDS REST Gateway
+                                    </div>
+                                </button>
+
+                                <button type="button" data-arch="3" class="arch-node border-2 border-ink bg-panel p-3.5 text-left transition-all cursor-pointer shadow-[3px_3px_0_#000] hover:border-gold">
+                                    <span class="font-mono text-[10px] text-amber-400 font-bold block mb-1">04. DATA CORE</span>
+                                    <div class="flex items-center gap-2 text-offWhite font-bold text-xs sm:text-sm">
+                                        <i class="fas fa-database text-amber-400"></i> OCI &amp; PL/SQL Engine
+                                    </div>
+                                </button>
+                            </div>
+
+                            <!-- Live Blueprint Inspector Terminal -->
+                            <div class="bg-[#07070a] border-2 border-gold/50 p-4 font-mono text-xs relative">
+                                <div class="flex items-center justify-between text-[10px] text-slate-500 border-b border-ink pb-2 mb-3">
+                                    <span id="arch-title" class="text-gold font-bold uppercase">LAYER 01 // USERS &amp; GOOGLE SSO</span>
+                                    <span>STATUS: ONLINE</span>
+                                </div>
+                                <p id="arch-desc" class="text-slate-200 leading-relaxed mb-3">
+                                    Passwordless authentication powered by Google Workspace SSO (OIDC). Requests pass through IP whitelisting and map directly into database-driven RBAC roles before reaching any HURIS module.
+                                </p>
+                                <div id="arch-tags" class="flex flex-wrap gap-1.5 text-[10px]">
+                                    <span class="px-2 py-0.5 bg-panel border border-gold/50 text-gold">OIDC Auth</span>
+                                    <span class="px-2 py-0.5 bg-panel border border-gold/50 text-gold">RBAC</span>
+                                    <span class="px-2 py-0.5 bg-panel border border-gold/50 text-gold">IP Whitelist</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             7. EXECUTION BLUEPRINT (#workflow)
+        ========================================================= -->
+        <section id="workflow" class="py-16 md:py-24 scroll-mt-20">
+            <div class="flex items-center gap-3 mb-10">
+                <span class="stamp-tag bg-gold text-obsidian text-lg px-3 py-0.5 border-2 border-black shadow-[3px_3px_0_#000] rotate-1">
+                    4-PANEL STRIP
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl text-offWhite uppercase tracking-tight">
+                    Execution Blueprint
+                </h2>
+                <div class="h-[3px] flex-1 bg-gradient-to-r from-gold/60 to-transparent hidden sm:block"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Panel 01 -->
+                <div class="comic-card p-6 relative flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="stamp-tag text-lg text-gold">PANEL 01</span>
+                        <span class="w-8 h-8 rounded-full bg-gold text-obsidian font-display text-sm flex items-center justify-center border-2 border-black">1</span>
+                    </div>
+                    <h3 class="font-display text-lg text-offWhite mb-2.5">Discovery &amp; Analysis</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Deep-dive into legacy Oracle 6i/Forms environments, dependency mapping, schema inspection, and business logic analysis for reliable data migration.
+                    </p>
+                </div>
+
+                <!-- Panel 02 -->
+                <div class="comic-card p-6 relative flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="stamp-tag text-lg text-sky-400">PANEL 02</span>
+                        <span class="w-8 h-8 rounded-full bg-sky-400 text-obsidian font-display text-sm flex items-center justify-center border-2 border-black">2</span>
+                    </div>
+                    <h3 class="font-display text-lg text-offWhite mb-2.5">Architecture Design</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Preparing Docker containers, OCI environment, metadata-driven tables, and future-proof Oracle APEX schema architecture.
+                    </p>
+                </div>
+
+                <!-- Panel 03 -->
+                <div class="comic-card p-6 relative flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="stamp-tag text-lg text-neonRed">PANEL 03</span>
+                        <span class="w-8 h-8 rounded-full bg-neonRed text-offWhite font-display text-sm flex items-center justify-center border-2 border-black">3</span>
+                    </div>
+                    <h3 class="font-display text-lg text-offWhite mb-2.5">Agile Development</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Incremental, sprint-based execution across HRIS, Payroll, and enterprise modules powered by high-performance PL/SQL and modern front-ends.
+                    </p>
+                </div>
+
+                <!-- Panel 04 -->
+                <div class="comic-card p-6 relative flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="stamp-tag text-lg text-green-400">PANEL 04</span>
+                        <span class="w-8 h-8 rounded-full bg-green-400 text-obsidian font-display text-sm flex items-center justify-center border-2 border-black">4</span>
+                    </div>
+                    <h3 class="font-display text-lg text-offWhite mb-2.5">QA &amp; Secure Go-Live</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Rigorous verification for security (RBAC/OIDC/Audit Logs) and smooth deployment to cloud or on-premise servers.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             8. PROFESSIONAL SERVICES (#expertise)
+        ========================================================= -->
+        <section id="expertise" class="py-16 md:py-24 scroll-mt-20">
+            <div class="flex items-center gap-3 mb-10">
+                <span class="stamp-tag bg-neonRed text-offWhite text-lg px-3 py-0.5 border-2 border-black shadow-[3px_3px_0_#000] -rotate-1">
+                    GUILD COMMISSIONS
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl text-offWhite uppercase tracking-tight">
+                    Services
+                </h2>
+                <div class="h-[3px] flex-1 bg-gradient-to-r from-neonRed/60 to-transparent hidden sm:block"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service 1 -->
+                <div class="comic-card p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-gold/15 border-2 border-gold flex items-center justify-center mb-5 shadow-[3px_3px_0_#000]">
+                            <i class="fas fa-rocket text-gold text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-xl text-offWhite mb-3">Legacy Modernization</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                            Migrating outdated <span class="text-gold font-semibold">Oracle 6i</span> environments into modern, responsive <span class="text-white font-semibold">Oracle APEX</span> ecosystems.
+                        </p>
+                    </div>
+                    <ul class="font-mono text-[11px] uppercase tracking-wider text-slate-400 space-y-1.5 border-t border-ink pt-3">
+                        <li>• DB Schema Refactoring</li>
+                        <li>• Cloud Readiness</li>
                     </ul>
                 </div>
 
-                <div class="bg-slate-900 aspect-video rounded-xl border border-slate-700 flex flex-col items-center justify-center shadow-2xl p-6 relative overflow-hidden group hover:border-sky-500/50 transition-all">
-                    <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#38bdf8 1px, transparent 1px); background-size: 20px 20px;"></div>
-                    <div class="z-10 flex flex-col items-center gap-6 w-full">
-                        <h4 class="text-sky-400 text-xs font-mono tracking-widest uppercase mb-4">HURIS Enterprise Infrastructure</h4>
-                        <div class="flex items-center justify-around w-full max-w-lg">
-                            <div class="flex flex-col items-center gap-2">
-                                <div class="p-3 bg-slate-800 border border-slate-600 rounded-lg shadow-lg"><i class="fas fa-users text-sky-400 text-xl"></i></div>
-                                <span class="text-[10px] text-slate-400 uppercase">Users</span>
-                            </div>
-                            <i class="fas fa-arrow-right text-slate-600 animate-pulse"></i>
-                            <div class="flex flex-col items-center gap-2">
-                                <div class="p-4 bg-sky-900/30 border border-sky-500 rounded-xl shadow-[0_0_20px_rgba(56,189,248,0.2)]">
-                                    <div class="flex flex-col items-center">
-                                        <span class="text-sky-400 font-bold text-sm">ORACLE APEX</span>
-                                        <span class="text-[9px] text-sky-300/70">Docker Container</span>
-                                    </div>
-                                </div>
-                                <span class="text-[10px] text-slate-400 uppercase">App Layer</span>
-                            </div>
-                            <i class="fas fa-arrow-right text-slate-600 animate-pulse"></i>
-                            <div class="flex flex-col items-center gap-2">
-                                <div class="p-3 bg-slate-800 border border-slate-600 rounded-lg shadow-lg"><i class="fas fa-database text-sky-400 text-xl"></i></div>
-                                <span class="text-[10px] text-slate-400 uppercase">OCI / PL-SQL</span>
-                            </div>
+                <!-- Service 2 -->
+                <div class="comic-card comic-card-red p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-neonRed/15 border-2 border-neonRed flex items-center justify-center mb-5 shadow-[3px_3px_0_#000]">
+                            <i class="fas fa-project-diagram text-neonRed text-xl"></i>
                         </div>
-                        <div class="mt-2 py-1 px-4 bg-slate-800/50 border border-slate-700 rounded-full">
-                            <span class="text-[10px] text-slate-300 font-mono"><span class="text-green-400">●</span> ORDS REST API Gateway Active</span>
-                        </div>
+                        <h3 class="font-display text-xl text-offWhite mb-3">Custom Enterprise Systems</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                            End-to-end development of <span class="text-white font-semibold">HRIS, Payroll, and ERP</span> solutions tailored to specific business workflows.
+                        </p>
                     </div>
+                    <ul class="font-mono text-[11px] uppercase tracking-wider text-slate-400 space-y-1.5 border-t border-ink pt-3">
+                        <li>• One-Man Team Execution</li>
+                        <li>• Secure RBAC Implementation</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="comic-card p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-amber-500/15 border-2 border-amber-400 flex items-center justify-center mb-5 shadow-[3px_3px_0_#000]">
+                            <i class="fas fa-database text-amber-400 text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-xl text-offWhite mb-3">DB Design &amp; Optimization</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                            Expertise in <span class="text-white font-semibold">Oracle, MSSQL, and AWS RDS</span>. Tuning queries and architecting high-availability data models.
+                        </p>
+                    </div>
+                    <ul class="font-mono text-[11px] uppercase tracking-wider text-slate-400 space-y-1.5 border-t border-ink pt-3">
+                        <li>• Performance Tuning</li>
+                        <li>• Disaster Recovery Planning</li>
+                    </ul>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="comic-card p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-sky-500/15 border-2 border-sky-400 flex items-center justify-center mb-5 shadow-[3px_3px_0_#000]">
+                            <i class="fab fa-docker text-sky-400 text-2xl"></i>
+                        </div>
+                        <h3 class="font-display text-xl text-offWhite mb-3">DevOps &amp; Cloud Deployment</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                            Containerizing applications with <span class="text-white font-semibold">Docker</span> for seamless local-to-cloud (OCI/AWS) deployment pipelines.
+                        </p>
+                    </div>
+                    <ul class="font-mono text-[11px] uppercase tracking-wider text-slate-400 space-y-1.5 border-t border-ink pt-3">
+                        <li>• CI/CD Workflow</li>
+                        <li>• Automated Provisioning</li>
+                    </ul>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="comic-card comic-card-red p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-neonRed/15 border-2 border-neonRed flex items-center justify-center mb-5 shadow-[3px_3px_0_#000]">
+                            <i class="fas fa-code text-neonRed text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-xl text-offWhite mb-3">Full-Stack Enhancements</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                            Responsive front-ends with <span class="text-white font-semibold">AngularJS, JS/AJAX</span> and robust back-ends using <span class="text-white font-semibold">Java, .NET, or ORDS</span>.
+                        </p>
+                    </div>
+                    <ul class="font-mono text-[11px] uppercase tracking-wider text-slate-400 space-y-1.5 border-t border-ink pt-3">
+                        <li>• RESTful API Design</li>
+                        <li>• Mobile-First Optimization</li>
+                    </ul>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="comic-card p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-gold/15 border-2 border-gold flex items-center justify-center mb-5 shadow-[3px_3px_0_#000]">
+                            <i class="fas fa-chart-line text-gold text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-xl text-offWhite mb-3">BI &amp; Data Analytics</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                            Transforming raw data into actionable insights using <span class="text-white font-semibold">Microsoft Power BI</span> and advanced SQL reporting.
+                        </p>
+                    </div>
+                    <ul class="font-mono text-[11px] uppercase tracking-wider text-slate-400 space-y-1.5 border-t border-ink pt-3">
+                        <li>• Custom Dashboards</li>
+                        <li>• Automated Data Pipelines</li>
+                    </ul>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
+        <!-- =========================================================
+             9. FINAL CONTACT CTA PANEL
+        ========================================================= -->
+        <section class="py-16 md:py-24">
+            <div class="comic-panel-red halftone-red p-8 sm:p-12 text-center relative overflow-hidden">
+                <span class="stamp-tag inline-block bg-gold text-obsidian text-lg px-4 py-1 border-2 border-black shadow-[4px_4px_0_#000] -rotate-2 mb-5">
+                    FINAL BOSS? BRING IT.
+                </span>
+                <h2 class="font-display text-3xl sm:text-5xl text-offWhite uppercase tracking-tight mb-4">
+                    Ready for the Next Quest?
+                </h2>
+                <p class="text-slate-300 max-w-xl mx-auto text-sm sm:text-base mb-8">
+                    Have a legacy Oracle system to modernize, an enterprise APEX platform to build, or a complex database challenge? Let's talk architecture.
+                </p>
 
-<section id="workflow" class="py-24 max-w-6xl mx-auto px-6 scroll-mt-20">
-    <h3 class="text-sky-400 text-sm font-mono tracking-widest uppercase mb-12 flex items-center gap-2">
-        <i class="fas fa-project-diagram"></i> Execution Blueprint
-    </h3>
-
-    <div class="relative">
-        <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-slate-800"></div>
-
-        <div class="space-y-12">
-            <div class="relative flex flex-col md:flex-row items-center group">
-                <div class="flex-1 md:text-right md:pr-12 mb-4 md:mb-0">
-                    <h4 class="text-white font-bold text-xl mb-2">01. Discovery & Analysis</h4>
-                    <p class="text-slate-400 text-sm leading-relaxed">Deep-dive into your legacy systems (Oracle 6i/Forms). I analyze your schema, business logic, and pain points to ensure a 100% data-safe migration.</p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="mailto:nelopilapil120192@gmail.com" class="comic-btn-gold w-full sm:w-auto font-display text-sm sm:text-base uppercase px-8 py-4">
+                        <i class="fas fa-envelope mr-2"></i> nelopilapil120192@gmail.com
+                    </a>
+                    <button id="copy-email-btn" type="button" class="comic-btn bg-panel text-offWhite border-gold w-full sm:w-auto font-mono text-xs sm:text-sm font-bold uppercase px-6 py-4 hover:text-gold">
+                        <i class="fas fa-copy mr-2"></i> Copy Email
+                    </button>
+                    <a href="resume.html" target="_blank" rel="noopener noreferrer" class="comic-btn-red w-full sm:w-auto font-mono text-xs sm:text-sm font-bold uppercase px-6 py-4">
+                        <i class="fas fa-file-lines mr-2"></i> View Resume
+                    </a>
                 </div>
-                <div class="z-10 bg-slate-900 border-2 border-sky-500 w-10 h-10 rounded-full flex items-center justify-center text-sky-400 font-bold shadow-[0_0_15px_rgba(56,189,248,0.3)]">1</div>
-                <div class="flex-1 md:pl-12"></div>
             </div>
+        </section>
+    </main>
 
-            <div class="relative flex flex-col md:flex-row-reverse items-center group">
-                <div class="flex-1 md:text-left md:pl-12 mb-4 md:mb-0">
-                    <h4 class="text-white font-bold text-xl mb-2">02. Architecture Design</h4>
-                    <p class="text-slate-400 text-sm leading-relaxed">Designing the future-proof stack. I prepare the <span class="text-sky-400">Docker</span> containers, <span class="text-sky-400">OCI</span> environment, and the new Oracle APEX database architecture.</p>
-                </div>
-                <div class="z-10 bg-slate-900 border-2 border-sky-500 w-10 h-10 rounded-full flex items-center justify-center text-sky-400 font-bold shadow-[0_0_15px_rgba(56,189,248,0.3)]">2</div>
-                <div class="flex-1 md:pr-12"></div>
-            </div>
+    <!-- =========================================================
+         FOOTER + YAMAHA MOTORCYCLE EASTER EGG
+    ========================================================= -->
+    <footer class="relative border-t-[3px] border-ink bg-obsidian pt-12 pb-10 overflow-hidden">
+        <!-- Subtle Neon Road Strip -->
+        <div class="relative w-full h-24 max-w-6xl mx-auto px-5 flex items-end mb-6">
+            <!-- Dashed Highway Line -->
+            <div class="absolute bottom-2 left-0 right-0 h-[3px] bg-ink"></div>
+            <div class="absolute bottom-2 left-0 right-0 h-[3px] neon-dash-line opacity-60"></div>
 
-            <div class="relative flex flex-col md:flex-row items-center group">
-                <div class="flex-1 md:text-right md:pr-12 mb-4 md:mb-0">
-                    <h4 class="text-white font-bold text-xl mb-2">03. Agile Development</h4>
-                    <p class="text-slate-400 text-sm leading-relaxed">Sprints-based execution. You get regular updates as I build your modules (HRIS, Payroll, etc.) using high-performance <span class="text-sky-400">PL/SQL</span> and modern front-ends.</p>
-                </div>
-                <div class="z-10 bg-slate-900 border-2 border-sky-500 w-10 h-10 rounded-full flex items-center justify-center text-sky-400 font-bold shadow-[0_0_15px_rgba(56,189,248,0.3)]">3</div>
-                <div class="flex-1 md:pl-12"></div>
-            </div>
+            <!-- Interactive Motorcycle Container -->
+            <div id="bike-stage" class="relative z-10 flex items-center cursor-pointer group" role="button" tabindex="0" aria-label="Click the Yamaha motorcycle easter egg">
+                <!-- Speech Pill -->
+                <span id="bike-pill" class="absolute -top-9 left-2 stamp-tag text-sm px-2.5 py-0.5 bg-offWhite text-obsidian border-2 border-black shadow-[3px_3px_0_#fbbf24] whitespace-nowrap -rotate-3 group-hover:scale-110 transition-transform">
+                    Click the bike!
+                </span>
 
-            <div class="relative flex flex-col md:flex-row-reverse items-center group">
-                <div class="flex-1 md:text-left md:pl-12 mb-4 md:mb-0">
-                    <h4 class="text-white font-bold text-xl mb-2">04. QA & Secure Go-Live</h4>
-                    <p class="text-slate-400 text-sm leading-relaxed">Rigorous testing for security (RBAC/OIDC). I handle the seamless deployment to the cloud or on-premise servers, ensuring zero downtime.</p>
-                </div>
-                <div class="z-10 bg-slate-900 border-2 border-sky-500 w-10 h-10 rounded-full flex items-center justify-center text-sky-400 font-bold shadow-[0_0_15px_rgba(56,189,248,0.3)]">4</div>
-                <div class="flex-1 md:pr-12"></div>
+                <!-- Red Tail-Light Streak (visible when riding) -->
+                <div id="tail-streak" class="pointer-events-none absolute right-20 bottom-6 h-1.5 rounded-full bg-gradient-to-l from-neonRed to-transparent opacity-0"></div>
+
+                <!-- Smoke Puff (visible when riding) -->
+                <div id="smoke-puff" class="pointer-events-none absolute -left-5 bottom-2 w-6 h-6 rounded-full bg-slate-400/70 opacity-0"></div>
+
+                <!-- CEL-SHADED INLINE SVG YAMAHA-STYLE MOTORCYCLE -->
+                <svg class="w-32 h-20 drop-shadow-[4px_4px_0_#000]" viewBox="0 0 180 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Rear Wheel -->
+                    <circle cx="38" cy="74" r="21" fill="#0f0f18" stroke="#000" stroke-width="4"/>
+                    <circle cx="38" cy="74" r="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5"/>
+                    <circle cx="38" cy="74" r="4" fill="#fbbf24"/>
+                    <!-- Front Wheel -->
+                    <circle cx="142" cy="74" r="21" fill="#0f0f18" stroke="#000" stroke-width="4"/>
+                    <circle cx="142" cy="74" r="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5"/>
+                    <circle cx="142" cy="74" r="4" fill="#fbbf24"/>
+                    <!-- Swingarm & Exhaust -->
+                    <path d="M38 74 L84 68 L90 74 L38 74 Z" fill="#334155" stroke="#000" stroke-width="2.5"/>
+                    <path d="M72 72 L24 62 L26 56 L78 65 Z" fill="#94a3b8" stroke="#000" stroke-width="2.5"/>
+                    <!-- Bodywork / Fairing (Sleek Yamaha Blue/Obsidian + Gold + Red) -->
+                    <path d="M24 44 L66 44 L98 30 L132 34 L148 48 L120 62 L78 64 L54 48 Z" fill="#1d4ed8" stroke="#000" stroke-width="3.5" stroke-linejoin="round"/>
+                    <!-- Gold Racing Stripe -->
+                    <path d="M68 44 L98 34 L124 37" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Seat -->
+                    <path d="M32 43 C48 40 62 42 74 44 L66 50 L36 48 Z" fill="#09090d" stroke="#000" stroke-width="2.5"/>
+                    <!-- Front Fork -->
+                    <line x1="126" y1="36" x2="142" y2="74" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="126" y1="36" x2="142" y2="74" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+                    <!-- Handlebars & Windshield -->
+                    <path d="M122 24 L136 22 L144 34 L130 34 Z" fill="#38bdf8" opacity="0.8" stroke="#000" stroke-width="2.5"/>
+                    <path d="M116 28 L130 28" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+                    <!-- Red Neon Tail Light & Bright Headlight -->
+                    <rect x="20" y="42" width="8" height="5" rx="2" fill="#ff2e4c"/>
+                    <polygon points="146,43 158,47 148,51" fill="#fef08a"/>
+                    <!-- Side "R" / Speed Accent -->
+                    <circle cx="96" cy="50" r="6" fill="#09090d" stroke="#fbbf24" stroke-width="2"/>
+                    <circle cx="96" cy="50" r="2" fill="#ff2e4c"/>
+                </svg>
             </div>
         </div>
-    </div>
-</section>
 
-
-      
-
-
-
-<section id="expertise" class="py-24 max-w-6xl mx-auto px-6 scroll-mt-20">
-    <h3 class="text-sky-400 text-sm font-mono tracking-widest uppercase mb-6 flex items-center gap-2">
-        <i class="fas fa-concierge-bell"></i> Professional Services
-    </h3>
-
-
-    
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <div class="bg-slate-800/20 p-8 rounded-2xl border border-slate-700 hover:border-sky-500/50 transition-all group">
-            <div class="w-12 h-12 bg-sky-500/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-sky-500/20">
-                <i class="fas fa-rocket text-sky-400 text-xl"></i>
-            </div>
-            <h4 class="text-white font-bold text-xl mb-3">Legacy Modernization</h4>
-            <p class="text-slate-400 text-sm leading-relaxed mb-4">Migrating outdated <span class="text-sky-400">Oracle 6i</span> environments into modern, responsive <span class="text-white">Oracle APEX</span> ecosystems.</p>
-            <ul class="text-[10px] uppercase tracking-wider text-slate-500 space-y-1">
-                <li>• DB Schema Refactoring</li>
-                <li>• Cloud Readiness</li>
-            </ul>
+        <div class="max-w-6xl mx-auto px-5 text-center">
+            <p class="font-mono text-xs sm:text-sm text-slate-400">
+                © 2026 <span class="text-gold font-bold">Nelo Pilapil</span>. Built with Passion, Coffee &amp; SQL.
+            </p>
         </div>
-
-        <div class="bg-slate-800/20 p-8 rounded-2xl border border-slate-700 hover:border-sky-500/50 transition-all group">
-            <div class="w-12 h-12 bg-sky-500/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-sky-500/20">
-                <i class="fas fa-project-diagram text-sky-400 text-xl"></i>
-            </div>
-            <h4 class="text-white font-bold text-xl mb-3">Custom Enterprise Systems</h4>
-            <p class="text-slate-400 text-sm leading-relaxed mb-4">End-to-end development of <span class="text-white">HRIS, Payroll, and ERP</span> solutions tailored to specific business workflows.</p>
-            <ul class="text-[10px] uppercase tracking-wider text-slate-500 space-y-1">
-                <li>• One-Man Team Execution</li>
-                <li>• Secure RBAC Implementation</li>
-            </ul>
-        </div>
-
-        <div class="bg-slate-800/20 p-8 rounded-2xl border border-slate-700 hover:border-sky-500/50 transition-all group">
-            <div class="w-12 h-12 bg-sky-500/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-sky-500/20">
-                <i class="fas fa-database text-sky-400 text-xl"></i>
-            </div>
-            <h4 class="text-white font-bold text-xl mb-3">DB Design & Optimization</h4>
-            <p class="text-slate-400 text-sm leading-relaxed mb-4">Expertise in <span class="text-white">Oracle, MSSQL, and AWS RDS</span>. Tuning queries and architecting high-availability data models.</p>
-            <ul class="text-[10px] uppercase tracking-wider text-slate-500 space-y-1">
-                <li>• Performance Tuning</li>
-                <li>• Disaster Recovery Planning</li>
-            </ul>
-        </div>
-
-        <div class="bg-slate-800/20 p-8 rounded-2xl border border-slate-700 hover:border-sky-500/50 transition-all group">
-            <div class="w-12 h-12 bg-sky-500/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-sky-500/20">
-                <i class="fab fa-docker text-sky-400 text-xl"></i>
-            </div>
-            <h4 class="text-white font-bold text-xl mb-3">DevOps & Cloud Deployment</h4>
-            <p class="text-slate-400 text-sm leading-relaxed mb-4">Containerizing applications with <span class="text-white">Docker</span> for seamless local-to-cloud (OCI/AWS) deployment pipelines.</p>
-            <ul class="text-[10px] uppercase tracking-wider text-slate-500 space-y-1">
-                <li>• CI/CD Workflow</li>
-                <li>• Automated Provisioning</li>
-            </ul>
-        </div>
-
-        <div class="bg-slate-800/20 p-8 rounded-2xl border border-slate-700 hover:border-sky-500/50 transition-all group">
-            <div class="w-12 h-12 bg-sky-500/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-sky-500/20">
-                <i class="fas fa-code text-sky-400 text-xl"></i>
-            </div>
-            <h4 class="text-white font-bold text-xl mb-3">Full-Stack Enhancements</h4>
-            <p class="text-slate-400 text-sm leading-relaxed mb-4">Building responsive front-ends with <span class="text-white">AngularJS</span> and robust back-ends using <span class="text-white">Java, .NET, or ORDS</span>.</p>
-            <ul class="text-[10px] uppercase tracking-wider text-slate-500 space-y-1">
-                <li>• RESTful API Design</li>
-                <li>• Mobile-First Optimization</li>
-            </ul>
-        </div>
-
-        <div class="bg-slate-800/20 p-8 rounded-2xl border border-slate-700 hover:border-sky-500/50 transition-all group">
-            <div class="w-12 h-12 bg-sky-500/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-sky-500/20">
-                <i class="fas fa-chart-line text-sky-400 text-xl"></i>
-            </div>
-            <h4 class="text-white font-bold text-xl mb-3">BI & Data Analytics</h4>
-            <p class="text-slate-400 text-sm leading-relaxed mb-4">Transforming raw data into actionable insights using <span class="text-white">Microsoft Power BI</span> and advanced SQL reporting.</p>
-            <ul class="text-[10px] uppercase tracking-wider text-slate-500 space-y-1">
-                <li>• Custom Dashboards</li>
-                <li>• Automated Data Pipelines</li>
-            </ul>
-        </div>
-    </div>
-</section>
-
-
-
-
-    <footer class="py-8 text-center text-slate-500 text-sm border-t border-slate-900 bg-slate-900/30">
-        <p>© 2026 Nelo Pilapil. Built with Passion and SQL.</p>
     </footer>
 
+    <!-- Floating Comic Toast Notification -->
+    <div id="comic-toast" class="fixed bottom-6 right-6 z-[120] pointer-events-none opacity-0 translate-y-4 transition-all duration-300 max-w-xs">
+        <div class="bg-obsidian border-[3px] border-gold shadow-[6px_6px_0_#ff2e4c] px-5 py-3 flex items-center gap-3">
+            <span id="toast-stamp" class="stamp-tag text-xl text-neonRed shrink-0">COPIED!</span>
+            <span id="toast-msg" class="text-xs sm:text-sm font-medium text-offWhite leading-snug">
+                Email copied to clipboard.
+            </span>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         VANILLA JAVASCRIPT — INTERACTIVITY & STATE
+    ========================================================= -->
     <script>
-        const btn = document.getElementById('menu-btn');
-        const menu = document.getElementById('mobile-menu');
-        const links = document.querySelectorAll('.mobile-link');
+        document.addEventListener('DOMContentLoaded', () => {
+            /* ---------------------------------------------------------
+               1. SCROLL QUEST XP PROGRESS BAR
+            --------------------------------------------------------- */
+            const progressBar = document.getElementById('quest-progress-bar');
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+                progressBar.style.width = `${pct}%`;
+            }, { passive: true });
 
-        btn.addEventListener('click', () => {
-            btn.classList.toggle('open');
-            menu.classList.toggle('menu-active');
-            document.body.classList.toggle('overflow-hidden');
-        });
+            /* ---------------------------------------------------------
+               2. MOBILE HAMBURGER MENU
+            --------------------------------------------------------- */
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link, #mobile-menu a');
 
-        links.forEach(link => {
-            link.addEventListener('click', () => {
-                btn.classList.remove('open');
-                menu.classList.remove('menu-active');
-                document.body.classList.remove('overflow-hidden');
+            function toggleMenu(forceClose = false) {
+                const isOpen = forceClose ? false : !menuBtn.classList.contains('open');
+                menuBtn.classList.toggle('open', isOpen);
+                mobileMenu.classList.toggle('menu-active', isOpen);
+                document.body.classList.toggle('overflow-hidden', isOpen);
+                menuBtn.setAttribute('aria-expanded', String(isOpen));
+            }
+
+            menuBtn.addEventListener('click', () => toggleMenu());
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => toggleMenu(true));
+            });
+
+            /* ---------------------------------------------------------
+               3. HERO AVATAR CLICK QUOTES + COMIC BURST STAMP
+            --------------------------------------------------------- */
+            const avatarTrigger = document.getElementById('avatar-trigger');
+            const avatarSpeech = document.getElementById('avatar-speech');
+            const avatarBurst = document.getElementById('avatar-burst');
+            const burstText = document.getElementById('burst-text');
+
+            const avatarQuotes = [
+                { quote: '"12 years of taming legacy dragons & building modern APEX empires."', stamp: 'APEX READY!' },
+                { quote: '"If your query takes 10 seconds, give me 10 minutes with the execution plan."', stamp: 'TUNED!' },
+                { quote: '"Legacy Oracle 6i isn\'t scary—running it without documentation is."', stamp: 'COMMIT;' },
+                { quote: '"Docker locally, OCI in production. Clean migrations, calm go-lives."', stamp: 'SHIP IT!' },
+                { quote: '"One-man architecture team, senior-level accountability."', stamp: 'NO DOWNTIME!' }
+            ];
+            let quoteIdx = 0;
+
+            avatarTrigger.addEventListener('click', () => {
+                quoteIdx = (quoteIdx + 1) % avatarQuotes.length;
+                const current = avatarQuotes[quoteIdx];
+                avatarSpeech.textContent = current.quote;
+                avatarSpeech.classList.add('scale-105');
+                setTimeout(() => avatarSpeech.classList.remove('scale-105'), 160);
+
+                burstText.textContent = current.stamp;
+                avatarBurst.classList.remove('burst-animate');
+                void avatarBurst.offsetWidth; // trigger reflow
+                avatarBurst.classList.add('burst-animate');
+            });
+
+            /* ---------------------------------------------------------
+               4. INTERACTIVE CAREER QUEST MAP
+            --------------------------------------------------------- */
+            const questStages = [
+                {
+                    badge: 'STAGE 01',
+                    timeline: 'Early Enterprise Chapters',
+                    boss: 'BOSS: CORE LEGACY OPERATIONS',
+                    company: 'Rapid Inc. • Back Office Solution Inc. • 2GO Group Inc. • Eternal Plans Inc.',
+                    role: 'Core Oracle Developer & Enterprise Systems Specialist',
+                    brief: 'Built rock-solid enterprise foundations across multiple industries—logistics, insurance, and back-office operations. Handled core Oracle database maintenance, complex PL/SQL procedures, Forms & Reports troubleshooting, and mission-critical production support.',
+                    tech: ['Oracle DB', 'PL/SQL', 'Forms & Reports', 'SQL Tuning', 'Legacy Ops']
+                },
+                {
+                    badge: 'STAGE 02',
+                    timeline: 'Apr 2022 – May 2025',
+                    boss: 'BOSS: HIGH-STAKES DATA MIGRATION',
+                    company: 'Allianz PNB Life PH',
+                    role: 'System Core Developer Level 3',
+                    brief: 'Led complex data migrations, reconciliation workflows, and Oracle database optimization inside high-stakes insurance core systems. Collaborated across teams to ensure data accuracy, dependable performance, and traceable transition milestones.',
+                    tech: ['Oracle 19c', 'PL/SQL Expert', 'Data Migration', 'Reconciliation', 'SQL*Loader']
+                },
+                {
+                    badge: 'STAGE 03 • CURRENT',
+                    timeline: '2025 – Present',
+                    boss: 'BOSS: ORACLE 6i LEGACY MONOLITH',
+                    company: 'Ateneo de Manila University (ADMU)',
+                    role: 'Independent Consultant — Senior Oracle Developer & System Architect',
+                    brief: 'Operating as a one-man development team architecting the HURIS HRIS platform in Oracle APEX 24.2 while executing deep technical discovery, dependency mapping, and stakeholder-approved documentation for legacy Oracle 6i systems (HUIRIS, AIFIS, and AISIS).',
+                    tech: ['Oracle APEX 24.2', 'Docker', 'OCI', 'ORDS', 'Google SSO / OIDC', 'RBAC']
+                }
+            ];
+
+            const questNodes = document.querySelectorAll('.quest-node');
+            const dossierBadge = document.getElementById('dossier-stage-badge');
+            const dossierTimeline = document.getElementById('dossier-timeline');
+            const dossierBoss = document.getElementById('dossier-boss');
+            const dossierCompany = document.getElementById('dossier-company');
+            const dossierRole = document.getElementById('dossier-role');
+            const dossierBrief = document.getElementById('dossier-brief');
+            const dossierTech = document.getElementById('dossier-tech');
+
+            function renderStage(index) {
+                const s = questStages[index];
+                questNodes.forEach((n, i) => n.classList.toggle('node-active', i === index));
+                dossierBadge.textContent = s.badge;
+                dossierTimeline.textContent = s.timeline;
+                dossierBoss.textContent = s.boss;
+                dossierCompany.textContent = s.company;
+                dossierRole.textContent = s.role;
+                dossierBrief.textContent = s.brief;
+                dossierTech.innerHTML = s.tech
+                    .map(t => `<span class="font-mono text-[10px] font-bold px-2.5 py-1 bg-panel border border-gold/50 text-gold">${t}</span>`)
+                    .join('');
+            }
+
+            questNodes.forEach(node => {
+                node.addEventListener('click', () => {
+                    renderStage(Number(node.dataset.stage));
+                });
+            });
+            renderStage(2); // initialize current stage
+
+            /* ---------------------------------------------------------
+               5. RPG INVENTORY TECH STACK WITH FILTER TABS
+            --------------------------------------------------------- */
+            const inventoryItems = [
+                // Oracle
+                { name: 'Oracle APEX 24.2', cat: 'oracle', rarity: 'MYTHIC', icon: 'fa-bolt', note: 'Modern low-code enterprise web apps & rapid migrations.' },
+                { name: 'PL/SQL Expert', cat: 'oracle', rarity: 'MYTHIC', icon: 'fa-code', note: 'High-speed packages, triggers, bulk binds & complex logic.' },
+                { name: 'Forms & Reports 6i–14c', cat: 'oracle', rarity: 'LEGENDARY', icon: 'fa-layer-group', note: 'Deep mastery of legacy Oracle forms and enterprise reports.' },
+                { name: 'ORDS', cat: 'oracle', rarity: 'EPIC', icon: 'fa-network-wired', note: 'RESTful API gateway bridging Oracle DB to modern clients.' },
+                { name: 'SQL*Loader', cat: 'oracle', rarity: 'EPIC', icon: 'fa-file-import', note: 'Bulk high-throughput data ingestion and migration pipelines.' },
+                // Database
+                { name: 'Oracle DB 9i–23ai', cat: 'database', rarity: 'MYTHIC', icon: 'fa-database', note: 'Schema design, partitioning, tuning & multi-version upgrades.' },
+                { name: 'AWS RDS', cat: 'database', rarity: 'EPIC', icon: 'fa-cloud', note: 'Managed cloud database architecture and resilience.' },
+                { name: 'MySQL', cat: 'database', rarity: 'RARE', icon: 'fa-table', note: 'Relational modeling and cross-platform data integration.' },
+                { name: 'MSSQL', cat: 'database', rarity: 'RARE', icon: 'fa-server', note: 'Enterprise T-SQL querying, reporting & legacy sync.' },
+                // Cloud & DevOps
+                { name: 'Docker', cat: 'cloud', rarity: 'LEGENDARY', icon: 'fa-cubes', note: 'Containerized local-to-cloud APEX & ORDS environments.' },
+                { name: 'OCI', cat: 'cloud', rarity: 'LEGENDARY', icon: 'fa-cloud-bolt', note: 'Oracle Cloud Infrastructure ready for scalable deployments.' },
+                { name: 'CI/CD', cat: 'cloud', rarity: 'EPIC', icon: 'fa-gears', note: 'Automated build, validation & structured release flows.' },
+                { name: 'Git', cat: 'cloud', rarity: 'EPIC', icon: 'fa-code-branch', note: 'Clean version control across DB scripts and app artifacts.' },
+                // Full-Stack & Architecture
+                { name: 'System Flow / DFD', cat: 'fullstack', rarity: 'LEGENDARY', icon: 'fa-diagram-project', note: 'Dependency mapping and stakeholder-approved blueprints.' },
+                { name: 'REST APIs & Postman', cat: 'fullstack', rarity: 'EPIC', icon: 'fa-plug', note: 'API contract design, integration testing & automation.' },
+                { name: 'JS / HTML / CSS / AJAX', cat: 'fullstack', rarity: 'EPIC', icon: 'fa-laptop-code', note: 'Responsive UI polish, async calls & custom APEX widgets.' },
+                { name: 'Java / C#', cat: 'fullstack', rarity: 'RARE', icon: 'fa-mug-hot', note: 'Enterprise OOP back-end services and integrations.' },
+                { name: 'AngularJS', cat: 'fullstack', rarity: 'RARE', icon: 'fa-globe', note: 'Dynamic single-page front-end enhancements.' },
+                { name: 'Agile (Jira)', cat: 'fullstack', rarity: 'RARE', icon: 'fa-list-check', note: 'Sprint-based delivery and transparent issue tracking.' }
+            ];
+
+            const rarityStyles = {
+                MYTHIC: { bar: 'bg-gold', text: 'text-gold', border: 'border-gold' },
+                LEGENDARY: { bar: 'bg-neonRed', text: 'text-neonRed', border: 'border-neonRed' },
+                EPIC: { bar: 'bg-sky-400', text: 'text-sky-400', border: 'border-sky-400' },
+                RARE: { bar: 'bg-slate-400', text: 'text-slate-300', border: 'border-slate-500' }
+            };
+
+            const invGrid = document.getElementById('inventory-grid');
+            const invTabs = document.querySelectorAll('.inv-tab');
+
+            function renderInventory(filter = 'all') {
+                const items = filter === 'all' ? inventoryItems : inventoryItems.filter(i => i.cat === filter);
+                invGrid.innerHTML = items.map(item => {
+                    const r = rarityStyles[item.rarity];
+                    return `
+                        <div class="comic-card p-5 relative overflow-hidden flex flex-col justify-between">
+                            <div class="absolute top-0 left-0 right-0 h-1.5 ${r.bar}"></div>
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3 pt-1">
+                                    <span class="w-9 h-9 bg-obsidian border-2 ${r.border} flex items-center justify-center ${r.text} shadow-[2px_2px_0_#000]">
+                                        <i class="fas ${item.icon}"></i>
+                                    </span>
+                                    <span class="stamp-tag text-sm px-2 py-0.5 bg-obsidian border ${r.border} ${r.text}">
+                                        ${item.rarity}
+                                    </span>
+                                </div>
+                                <h4 class="font-display text-base text-offWhite mb-1.5">${item.name}</h4>
+                                <p class="text-xs text-slate-400 leading-relaxed">${item.note}</p>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            invTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    invTabs.forEach(t => {
+                        t.classList.remove('bg-gold', 'text-obsidian');
+                        t.classList.add('bg-panel', 'text-slate-200');
+                    });
+                    tab.classList.remove('bg-panel', 'text-slate-200');
+                    tab.classList.add('bg-gold', 'text-obsidian');
+                    renderInventory(tab.dataset.filter);
+                });
+            });
+            renderInventory('all');
+
+            /* ---------------------------------------------------------
+               6. INTERACTIVE HURIS ARCHITECTURE BLUEPRINT
+            --------------------------------------------------------- */
+            const archLayers = [
+                {
+                    title: 'LAYER 01 // USERS & GOOGLE SSO',
+                    desc: 'Passwordless authentication powered by Google Workspace SSO (OIDC). Requests pass through IP whitelisting and map directly into database-driven RBAC roles before reaching any HURIS module.',
+                    tags: ['OIDC Auth', 'RBAC', 'IP Whitelist']
+                },
+                {
+                    title: 'LAYER 02 // ORACLE APEX 24.2 (DOCKER)',
+                    desc: 'Containerized application tier hosting modern HURIS modules—Employee Records, Action Notices, Leave Ledgers, and Payroll—driven by dynamic metadata lookups (SYS_VARIABLES).',
+                    tags: ['APEX 24.2', 'Docker', 'SYS_VARIABLES', 'UI Modules']
+                },
+                {
+                    title: 'LAYER 03 // ORDS REST GATEWAY',
+                    desc: 'Oracle REST Data Services acting as the high-speed, secure HTTP/REST bridge between users, containerized APEX, and the core database with clean endpoint isolation.',
+                    tags: ['ORDS', 'REST APIs', 'JSON Payloads']
+                },
+                {
+                    title: 'LAYER 04 // OCI & PL/SQL ENGINE',
+                    desc: 'Core Oracle database engine prepared for Oracle Cloud Infrastructure (OCI), running tuned PL/SQL business logic and tamper-evident JSON audit triggers (AUDIT_TRAIL_MASTER).',
+                    tags: ['OCI Ready', 'PL/SQL', 'AUDIT_TRAIL_MASTER']
+                }
+            ];
+
+            const archNodes = document.querySelectorAll('.arch-node');
+            const archTitle = document.getElementById('arch-title');
+            const archDesc = document.getElementById('arch-desc');
+            const archTags = document.getElementById('arch-tags');
+
+            archNodes.forEach(node => {
+                node.addEventListener('click', () => {
+                    const idx = Number(node.dataset.arch);
+                    const layer = archLayers[idx];
+                    archNodes.forEach(n => {
+                        n.classList.remove('border-gold', 'bg-panelLight');
+                        n.classList.add('border-ink', 'bg-panel');
+                    });
+                    node.classList.remove('border-ink', 'bg-panel');
+                    node.classList.add('border-gold', 'bg-panelLight');
+
+                    archTitle.textContent = layer.title;
+                    archDesc.textContent = layer.desc;
+                    archTags.innerHTML = layer.tags
+                        .map(t => `<span class="px-2 py-0.5 bg-panel border border-gold/50 text-gold">${t}</span>`)
+                        .join('');
+                });
+            });
+
+            /* ---------------------------------------------------------
+               7. TOAST HELPER + COPY EMAIL
+            --------------------------------------------------------- */
+            const toastEl = document.getElementById('comic-toast');
+            const toastStamp = document.getElementById('toast-stamp');
+            const toastMsg = document.getElementById('toast-msg');
+            let toastTimer = null;
+
+            function showToast(stamp, message) {
+                toastStamp.textContent = stamp;
+                toastMsg.textContent = message;
+                toastEl.classList.remove('opacity-0', 'translate-y-4');
+                toastEl.classList.add('opacity-100', 'translate-y-0');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.add('opacity-0', 'translate-y-4');
+                    toastEl.classList.remove('opacity-100', 'translate-y-0');
+                }, 3200);
+            }
+
+            const copyEmailBtn = document.getElementById('copy-email-btn');
+            copyEmailBtn.addEventListener('click', () => {
+                const email = 'nelopilapil120192@gmail.com';
+                const tempInput = document.createElement('textarea');
+                tempInput.value = email;
+                tempInput.setAttribute('readonly', '');
+                tempInput.style.position = 'absolute';
+                tempInput.style.left = '-9999px';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('COPIED!', 'nelopilapil120192@gmail.com copied to clipboard.');
+                } catch (e) {
+                    showToast('READY!', email);
+                }
+                document.body.removeChild(tempInput);
+            });
+
+            /* ---------------------------------------------------------
+               8. YAMAHA MOTORCYCLE EASTER EGG
+            --------------------------------------------------------- */
+            const bikeStage = document.getElementById('bike-stage');
+            const bikePill = document.getElementById('bike-pill');
+            const tailStreak = document.getElementById('tail-streak');
+            const smokePuff = document.getElementById('smoke-puff');
+            let isRiding = false;
+
+            function launchBike() {
+                if (isRiding) return;
+                isRiding = true;
+                bikePill.textContent = 'VROOM!';
+                bikeStage.classList.add('bike-riding');
+                tailStreak.classList.add('streak-active');
+                smokePuff.classList.add('smoke-active');
+
+                showToast('VROOM!', "When I'm not optimizing queries, I'm out riding.");
+
+                setTimeout(() => {
+                    bikeStage.classList.remove('bike-riding');
+                    tailStreak.classList.remove('streak-active');
+                    smokePuff.classList.remove('smoke-active');
+                    bikePill.textContent = 'Click the bike!';
+                    isRiding = false;
+                }, 2000);
+            }
+
+            bikeStage.addEventListener('click', launchBike);
+            bikeStage.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    launchBike();
+                }
             });
         });
     </script>
