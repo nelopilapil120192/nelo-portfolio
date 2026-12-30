@@ -1811,5 +1811,49 @@
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     });
     </script>
+
+
+<script>
+    const ANALYTICS_BASE = 'https://portfolio-stats-api.nelopilapil120192.workers.dev/';
+
+async function trackEvent(eventCode, oncePerSession = false) {
+  try {
+    if (oncePerSession && sessionStorage.getItem('tracked_' + eventCode)) return;
+    const ref = encodeURIComponent(document.referrer || 'direct');
+    const res = await fetch(`${ANALYTICS_BASE}/hit/${eventCode}?ref=${ref}`, {
+      method: 'POST',
+    });
+    if (res.ok && oncePerSession) {
+      sessionStorage.setItem('tracked_' + eventCode, '1');
+    }
+  } catch (_) {
+    // Silent fail para walang error sa portfolio UI
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => trackEvent('PAGE_VIEW', true));
+
+async function runAnalyticsQuery(rawCmd) {
+  const q = rawCmd.trim().toLowerCase().replace(/;$/, '');
+  try {
+    if (q === 'select * from site_stats' || q === 'select * from site_counters') {
+      const res = await fetch(`${ANALYTICS_BASE}/stats`);
+      const data = await res.json();
+      return data.items || [];
+    }
+    if (q === 'select * from site_logs' || q === 'select * from site_event_log') {
+      const res = await fetch(`${ANALYTICS_BASE}/logs`);
+      const data = await res.json();
+      return data.items || [];
+    }
+  } catch (_) {
+    return [{ error: 'Telemetry endpoint unreachable right now.' }];
+  }
+  return null;
+}
+</script>
+
 </body>
+
+
 </html>
