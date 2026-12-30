@@ -923,7 +923,7 @@
     <!-- =========================================================
          PURE VANILLA JAVASCRIPT ENGINE
     ========================================================= -->
-    <script>
+  <script>
     document.addEventListener('DOMContentLoaded', () => {
         const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
         let motionEnabled = !reduceMotionQuery.matches;
@@ -950,7 +950,7 @@
         }
 
         /* ---------------------------------------------------------
-           1. SCROLL PROGRESS BAR & LEFT TRACE RAIL
+1. SCROLL PROGRESS BAR & LEFT TRACE RAIL
         --------------------------------------------------------- */
         const navProgress = document.getElementById('nav-progress-bar');
         const traceFill = document.getElementById('trace-rail-fill');
@@ -966,7 +966,7 @@
         }, { passive: true });
 
         /* ---------------------------------------------------------
-           2. MOBILE DRAWER
+2. MOBILE DRAWER
         --------------------------------------------------------- */
         const mobileBtn = document.getElementById('mobile-menu-btn');
         const closeDrawerBtn = document.getElementById('close-drawer-btn');
@@ -985,7 +985,7 @@
         document.querySelectorAll('.drawer-link').forEach(a => a.addEventListener('click', () => setDrawer(false)));
 
         /* ---------------------------------------------------------
-           3. LIVE PHT (Asia/Manila) CLOCK & CURSOR TELEMETRY
+3. LIVE PHT (Asia/Manila) CLOCK & CURSOR TELEMETRY
         --------------------------------------------------------- */
         const phtClock = document.getElementById('pht-clock');
         const cursorCoords = document.getElementById('cursor-coords');
@@ -1016,7 +1016,7 @@
         }, { passive: true });
 
         /* ---------------------------------------------------------
-           4. REDUCE MOTION TOGGLE
+4. REDUCE MOTION TOGGLE
         --------------------------------------------------------- */
         const motionToggle = document.getElementById('motion-toggle');
         const motionIndicator = document.getElementById('motion-indicator');
@@ -1030,7 +1030,7 @@
         });
 
         /* ---------------------------------------------------------
-           5. HIGH-DPI HTML5 CANVAS DATA PIPELINE ENGINE
+5. HIGH-DPI HTML5 CANVAS DATA PIPELINE ENGINE
         --------------------------------------------------------- */
         const canvas = document.getElementById('pipeline-canvas');
         const ctx = canvas.getContext('2d');
@@ -1204,7 +1204,7 @@
         drawPipeline();
 
         /* ---------------------------------------------------------
-           6. INTERACTIVE 3D ISOMETRIC GLASS CUBE CLUSTER
+6. INTERACTIVE 3D ISOMETRIC GLASS CUBE CLUSTER
         --------------------------------------------------------- */
         const cubeCluster = document.getElementById('cube-cluster');
         const inspectorTag = document.getElementById('inspector-tag');
@@ -1260,7 +1260,7 @@
         ];
 
         const cubeElements = [];
-        cubeLayout.forEach((c, idx) => {
+        cubeLayout.forEach((c) => {
             const el = document.createElement('div');
             el.className = `iso-cube ${c.core ? 'core' : ''} ${c.key === 'apex' ? 'selected' : ''}`;
             el.style.left = `${c.x + 56}px`;
@@ -1299,7 +1299,7 @@
         });
 
         /* ---------------------------------------------------------
-           7. PIPELINE STATE SWITCHER & RUN ETL PULSE
+7. PIPELINE STATE SWITCHER & RUN ETL PULSE
         --------------------------------------------------------- */
         const modeBtns = document.querySelectorAll('.mode-btn');
         modeBtns.forEach(btn => {
@@ -1317,6 +1317,7 @@
 
         const etlTelemetry = document.getElementById('etl-telemetry');
         function triggerEtlPulse() {
+            if (typeof trackEvent === 'function') trackEvent('ETL_PULSE');
             etlPulseTime = 0;
             etlTelemetry.classList.remove('opacity-0');
             etlTelemetry.classList.add('opacity-100');
@@ -1336,7 +1337,7 @@
         document.getElementById('run-etl-btn').addEventListener('click', triggerEtlPulse);
 
         /* ---------------------------------------------------------
-           8. CURSOR-TRACKING SPOTLIGHT BENTO CARDS
+8. CURSOR-TRACKING SPOTLIGHT BENTO CARDS
         --------------------------------------------------------- */
         function bindSpotlights() {
             document.querySelectorAll('.spotlight-card').forEach(card => {
@@ -1350,7 +1351,7 @@
         bindSpotlights();
 
         /* ---------------------------------------------------------
-           9. FEATURED ARCHITECTURE & SYSTEMS MATRIX
+9. FEATURED ARCHITECTURE & SYSTEMS MATRIX
         --------------------------------------------------------- */
         const systemsData = {
             huris: {
@@ -1440,7 +1441,7 @@
         renderSystem('huris');
 
         /* ---------------------------------------------------------
-           10. EXECUTION BLUEPRINT INTERACTIVE PIPELINE
+10. EXECUTION BLUEPRINT INTERACTIVE PIPELINE
         --------------------------------------------------------- */
         const bpPositions = ['12.5%', '37.5%', '62.5%', '87.5%'];
         const bpDeliverables = [
@@ -1466,7 +1467,7 @@
         renderBlueprint(0);
 
         /* ---------------------------------------------------------
-           11. TECHNICAL ARSENAL BENTO GRID WITH LED METERS
+11. TECHNICAL ARSENAL BENTO GRID WITH LED METERS
         --------------------------------------------------------- */
         const stackItems = [
             { name: 'Oracle APEX 24.2', cat: 'oracle', tier: 'EXPERT', leds: 4, icon: 'fa-bolt' },
@@ -1533,7 +1534,7 @@
         renderStack('all');
 
         /* ---------------------------------------------------------
-           12. CAREER TRAJECTORY EXPANDABLE LEDGER
+12. CAREER TRAJECTORY EXPANDABLE LEDGER
         --------------------------------------------------------- */
         const careerData = [
             {
@@ -1646,7 +1647,7 @@
         });
 
         /* ---------------------------------------------------------
-           13. COPY EMAIL BUTTON (IFRAME-SAFE execCommand)
+13. COPY EMAIL BUTTON & RESUME CLICK TELEMETRY
         --------------------------------------------------------- */
         document.getElementById('copy-email-btn').addEventListener('click', () => {
             const email = 'nelopilapil120192@gmail.com';
@@ -1666,16 +1667,67 @@
             document.body.removeChild(temp);
         });
 
+        document.addEventListener('click', (e) => {
+            if (e.target.closest && e.target.closest('a[href*="resume.html"]')) {
+                if (typeof trackEvent === 'function') trackEvent('RESUME_CLICK');
+            }
+        });
+
         /* ---------------------------------------------------------
-           14. INTERACTIVE SQL DEVELOPER CONSOLE MODAL (CTRL+K)
+14. INTERACTIVE SQL DEVELOPER CONSOLE MODAL (CTRL+K)
         --------------------------------------------------------- */
         const sqlModal = document.getElementById('sql-modal');
         const sqlInput = document.getElementById('sql-input');
         const sqlOutput = document.getElementById('sql-output');
         const sqlForm = document.getElementById('sql-form');
 
+        const telemetryQueries = new Set([
+            'SELECT * FROM SITE_STATS',
+            'SELECT * FROM SITE_COUNTERS',
+            'SELECT * FROM SITE_LOGS',
+            'SELECT * FROM SITE_EVENT_LOG'
+        ]);
+
+        function escapeHtml(val) {
+            return String(val ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function renderTelemetryTable(rows) {
+            if (!Array.isArray(rows) || rows.length === 0) {
+                return '<div class="text-gray-400">(0 rows returned)</div>';
+            }
+            if (rows.length === 1 && rows[0].error) {
+                return `<span class="text-crimson">ORA-12541:</span> ${escapeHtml(rows[0].error)}`;
+            }
+            const cols = Object.keys(rows[0]);
+            const header = cols.map(c => `<th class="py-1 pr-3 uppercase">${escapeHtml(c)}</th>`).join('');
+            const body = rows.map(row => {
+                const cells = cols.map((c, idx) => {
+                    const cls = idx === 0 ? 'py-1 pr-3 text-white' : 'py-1 pr-3';
+                    return `<td class="${cls}">${escapeHtml(row[c])}</td>`;
+                }).join('');
+                return `<tr class="border-b border-white/[0.04]">${cells}</tr>`;
+            }).join('');
+
+            return `
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-[11px]">
+                        <tr class="text-amberGlow border-b border-white/10">${header}</tr>
+                        ${body}
+                    </table>
+                </div>
+                <div class="text-gray-500 text-[10px] mt-1.5">${rows.length} row(s) selected.</div>
+            `;
+        }
+
         function openConsole() {
             sqlModal.classList.remove('hidden');
+            if (typeof trackEvent === 'function') trackEvent('CONSOLE_OPEN', true);
             setTimeout(() => sqlInput.focus(), 50);
         }
         function closeConsole() {
@@ -1705,36 +1757,38 @@
         function appendSqlResult(cmd, html) {
             const block = document.createElement('div');
             block.innerHTML = `
-                <div class="text-amberGlow mb-1.5">SQL&gt; ${cmd}</div>
+                <div class="text-amberGlow mb-1.5">SQL&gt; ${escapeHtml(cmd)}</div>
                 <div class="text-gray-300 leading-relaxed pl-3 border-l-2 border-ember/40">${html}</div>
             `;
             sqlOutput.appendChild(block);
             sqlOutput.scrollTop = sqlOutput.scrollHeight;
         }
 
-        function executeSqlCommand(rawCmd) {
+        async function executeSqlCommand(rawCmd) {
             const clean = rawCmd.trim().replace(/;+$/, '');
-            const upper = clean.toUpperCase();
+            const normalized = clean.replace(/\s+/g, ' ').toUpperCase();
             if (!clean) return;
 
-            if (upper === 'CLEAR') {
+            if (normalized === 'CLEAR') {
                 sqlOutput.innerHTML = '<div class="text-gray-500">Console cleared. Type HELP for available commands.</div>';
                 return;
             }
-            if (upper === 'HELP') {
+            if (normalized === 'HELP') {
                 appendSqlResult(clean, `
                     <div class="space-y-1">
                         <div><span class="text-white">DESCRIBE nelo_pilapil</span> — Profile summary, location, availability</div>
                         <div><span class="text-white">SELECT * FROM career_history</span> — Career ledger (2013–Present)</div>
                         <div><span class="text-white">SELECT * FROM tech_stack WHERE tier = 'EXPERT'</span> — Core expert stack</div>
                         <div><span class="text-white">SELECT * FROM systems</span> — Flagship architectures</div>
+                        <div><span class="text-amberGlow">SELECT * FROM site_stats</span> — Live visitor &amp; click counts (alias: site_counters)</div>
+                        <div><span class="text-amberGlow">SELECT * FROM site_logs</span> — Latest 10 telemetry events (alias: site_event_log)</div>
                         <div><span class="text-molten">EXEC run_etl_pulse</span> — Trigger live hero pipeline wave</div>
                         <div><span class="text-white">CLEAR</span> — Clear output buffer</div>
                     </div>
                 `);
                 return;
             }
-            if (upper === 'DESCRIBE NELO_PILAPIL') {
+            if (normalized === 'DESCRIBE NELO_PILAPIL') {
                 appendSqlResult(clean, `
                     NAME         : Nelo Pilapil<br>
                     ROLE         : Senior Oracle Developer &amp; System Architect<br>
@@ -1745,7 +1799,7 @@
                 `);
                 return;
             }
-            if (upper.includes('FROM CAREER_HISTORY')) {
+            if (normalized.includes('FROM CAREER_HISTORY')) {
                 appendSqlResult(clean, `
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse text-[11px]">
@@ -1761,12 +1815,12 @@
                 `);
                 return;
             }
-            if (upper.includes('FROM TECH_STACK')) {
+            if (normalized.includes('FROM TECH_STACK')) {
                 const experts = stackItems.filter(s => s.tier === 'EXPERT').map(s => `• ${s.name}`).join('<br>');
                 appendSqlResult(clean, `<div class="text-molten">${experts}</div>`);
                 return;
             }
-            if (upper.includes('FROM SYSTEMS')) {
+            if (normalized.includes('FROM SYSTEMS')) {
                 appendSqlResult(clean, `
                     <div class="space-y-1">
                         <div><span class="text-amberGlow">01.</span> HURIS — Institutional HR Core Modernization (APEX 24.2 / Docker / ORDS / OCI)</div>
@@ -1776,7 +1830,35 @@
                 `);
                 return;
             }
-            if (upper === 'EXEC RUN_ETL_PULSE') {
+            if (telemetryQueries.has(normalized)) {
+                const loadingBlock = document.createElement('div');
+                loadingBlock.innerHTML = `
+                    <div class="text-amberGlow mb-1.5">SQL&gt; ${escapeHtml(clean)}</div>
+                    <div class="text-gray-400 italic pl-3 border-l-2 border-ember/40">Querying Cloudflare D1 telemetry...</div>
+                `;
+                sqlOutput.appendChild(loadingBlock);
+                sqlOutput.scrollTop = sqlOutput.scrollHeight;
+
+                if (typeof runAnalyticsQuery !== 'function') {
+                    loadingBlock.innerHTML = `
+                        <div class="text-amberGlow mb-1.5">SQL&gt; ${escapeHtml(clean)}</div>
+                        <div class="text-gray-300 leading-relaxed pl-3 border-l-2 border-ember/40">
+                            <span class="text-crimson">ORA-00942:</span> telemetry helper (<code>runAnalyticsQuery</code>) not loaded.
+                        </div>
+                    `;
+                    sqlOutput.scrollTop = sqlOutput.scrollHeight;
+                    return;
+                }
+
+                const rows = await runAnalyticsQuery(normalized.toLowerCase());
+                loadingBlock.innerHTML = `
+                    <div class="text-amberGlow mb-1.5">SQL&gt; ${escapeHtml(clean)}</div>
+                    <div class="text-gray-300 leading-relaxed pl-3 border-l-2 border-ember/40">${renderTelemetryTable(rows)}</div>
+                `;
+                sqlOutput.scrollTop = sqlOutput.scrollHeight;
+                return;
+            }
+            if (normalized === 'EXEC RUN_ETL_PULSE') {
                 closeConsole();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 setTimeout(triggerEtlPulse, 350);
@@ -1798,7 +1880,7 @@
         });
 
         /* ---------------------------------------------------------
-           15. INTERSECTION OBSERVER SCROLL REVEALS
+15. INTERSECTION OBSERVER SCROLL REVEALS
         --------------------------------------------------------- */
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -1810,7 +1892,7 @@
 
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     });
-    </script>
+</script>
 
 
 <script>
@@ -1851,6 +1933,40 @@ async function runAnalyticsQuery(rawCmd) {
   }
   return null;
 }
+
+function formatTelemetryRows(rows) {
+  if (!Array.isArray(rows) || rows.length === 0) return '(0 rows returned)';
+  const cols = Object.keys(rows[0]);
+  const widths = cols.map((col) =>
+    Math.max(col.length, ...rows.map((r) => String(r[col] ?? '').length))
+  );
+  const line = (vals) =>
+    vals.map((v, i) => String(v ?? '').padEnd(widths[i])).join(' | ');
+  const sep = widths.map((w) => '-'.repeat(w)).join('-+-');
+  return [
+    line(cols.map((c) => c.toUpperCase())),
+    sep,
+    ...rows.map((r) => line(cols.map((c) => r[c]))),
+    `\n${rows.length} row(s) selected.`,
+  ].join('\n');
+}
+
+// Auto-track para umangat na rin mula 0 yung ibang events
+document.addEventListener('click', (e) => {
+  if (e.target.closest('a[href*="resume.html"]')) {
+    trackEvent('RESUME_CLICK');
+  }
+  const btn = e.target.closest('button');
+  if (btn && btn.textContent.toUpperCase().includes('ETL PULSE')) {
+    trackEvent('ETL_PULSE');
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    trackEvent('CONSOLE_OPEN', true);
+  }
+});
 </script>
 
 </body>
