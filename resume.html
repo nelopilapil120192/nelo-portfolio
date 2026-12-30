@@ -1266,10 +1266,10 @@
             .status-chip { display: none; }
         }
 
-        /* =====================================================================
+       /*  =====================================================================
            ATS-FRIENDLY EXECUTIVE PRINT / PDF STYLESHEET
         ===================================================================== */
-        @media print {
+      /*    @media print {
             @page {
                 size: A4 portrait;
                 margin: 12mm 14mm;
@@ -1291,7 +1291,7 @@
                 line-height: 1.42 !important;
             }
 
-            /* Hide all non-print interactive chrome */
+            
             .no-print,
             .toolbar,
             #hero-canvas,
@@ -1477,6 +1477,7 @@
                 font-size: 7pt !important;
             }
         }
+         */
     </style>
 </head>
 <body>
@@ -1506,10 +1507,15 @@
                     <i id="theme-icon" class="fas fa-sun"></i>
                     <span id="theme-label">INK-SAVER</span>
                 </button>
-                <button type="button" onclick="window.print()" class="tb-btn tb-btn-primary">
+              <!--   <button type="button" onclick="window.print()" class="tb-btn tb-btn-primary">
                     <i class="fas fa-print"></i>
                     <span>PRINT / PDF</span>
                 </button>
+              -->
+             <a href="./Nelo_Pilapil_Resume.pdf" download="Nelo_Pilapil_Resume.pdf" class="tb-btn tb-btn-primary" style="text-decoration: none;">
+                    <i class="fas fa-download"></i>
+                    <span>DOWNLOAD PDF</span>
+                </a>   
             </div>
         </div>
     </header>
@@ -1568,7 +1574,7 @@
                 <!-- Identity & Contact -->
                 <div class="hero-identity">
                     <div class="hero-kicker">
-                        <span>● EXECUTIVE_DOSSIER // ORACLE ARCHITECTURE</span>
+                        <span>● MASTER FILE // ORACLE ARCHITECTURE</span>
                     </div>
                     <h1 class="hero-name">NELO PILAPIL</h1>
                     <p class="hero-title">
